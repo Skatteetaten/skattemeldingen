@@ -2039,6 +2039,7 @@ responsen er json med disse feltene. Spørsmålstegn indikerer at feltet ikke er
 
 - beregnetSkatt: Long,
 - forskuddstrekk: Long?,
+- fordeltForskuddstrekkFraBarn: Long?,
 - manueltKorrigertForskuddstrekk: Long?,
 - manueltRegistrertForskuddstrekk: Long?,
 - nektetGodskrevet: Long?,
@@ -2064,8 +2065,7 @@ responsen er json med disse feltene. Spørsmålstegn indikerer at feltet ikke er
 - enoekfradrag: Long?,
 - restskattFrafaltUnderOrdinaerBeloepsgrense: Long?,
 - fastsattKildeskattPaaLoenn: Long?,
-- refusjonAvKildeskattPaaLoenn: Long?,
-- fordeltForskuddstrekkFraBarn: Long?
+- refusjonAvKildeskattPaaLoenn: Long?
 
 ## Forhåndsfastsetting <a name="Forhandsfastsetting"></a> [[back up]](#user-content-table-of-requests)
 Det er mulig å be om forhåndsfastsetting for upersonlige skattemelding før ordinær fastsettingsperioden starter.
