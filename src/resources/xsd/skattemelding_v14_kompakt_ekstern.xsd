@@ -1435,16 +1435,19 @@
     <xsd:complexContent>
       <xsd:extension base="EntitetMedSkattemessigeEgenskaper">
         <xsd:sequence>
-          <xsd:element minOccurs="0" name="grunnlagForBeregningAvJordbruksfradrag" skatt:erAvledet="true" type="BeloepSomHeltall" />
-          <xsd:element minOccurs="0" name="totaltJordbruksfradragFoerFordelingTilFraEktefelle" skatt:erAvledet="true" type="BeloepSomHeltall" />
-          <xsd:element minOccurs="0" name="beloepsandelAvTotaltJordbruksfradragTilordnetInnehaver" skatt:erAvledet="true" type="BeloepSomHeltall" />
-          <xsd:element minOccurs="0" name="beloepsandelAvJordbruksfradragOverfoertFraEktefelle" type="BeloepIValutaMedSkattemessigeEgenskaper" />
-          <xsd:element minOccurs="0" name="saerskiltFradrag" skatt:erAvledet="true" type="FradragMedLoennsomhetsvurderingMvOgOverstyring" />
-          <xsd:element minOccurs="0" name="korrigeringIGrunnlagForSaerskiltFradragForJordbrukMv" type="KorrigeringIGrunnlagForSaerskiltFradragForJordbrukMv" />
-          <xsd:element name="vilkaarForJordbruksfradragErOppfylt" type="BoolskMedInnkapsling" />
-          <xsd:element maxOccurs="unbounded" minOccurs="0" name="jordbruksfradragPerKommune" type="FradragPerKommune" />
-          <xsd:element minOccurs="0" name="korrigeringISaerskiltFradragForJordbrukMv" type="KorrigeringISaerskiltFradragForJordbrukMv" />
-          <xsd:element minOccurs="0" name="samdriftErKnyttetTilEnDriftsenhet" type="BoolskMedInnkapsling" />
+          <xsd:element minOccurs="0" name="grunnlagForBeregningAvJordbruksfradrag" skatt:erAvledet="true" type="BeloepSomHeltall"/>
+          <xsd:element minOccurs="0" name="totaltJordbruksfradragFoerFordelingTilFraEktefelle" skatt:erAvledet="true" type="BeloepSomHeltall"/>
+          <xsd:element minOccurs="0" name="beloepsandelAvJordbruksfradragFraEktefelleEllerSDFEllerSykepenger" type="BeloepSomHeltall"/>
+          <xsd:element minOccurs="0" name="beloepsandelAvTotaltJordbruksfradragKnyttetTilGrunnlagFraEgenVirksomhetTilordnetInnehaver" skatt:erAvledet="true" type="BeloepSomHeltall"/>
+          <xsd:element minOccurs="0" name="saerskiltFradrag" skatt:erAvledet="true" type="FradragMedLoennsomhetsvurderingMvOgOverstyring"/>
+          <xsd:element minOccurs="0" name="korrigeringIGrunnlagForSaerskiltFradragForJordbrukMv" type="KorrigeringIGrunnlagForSaerskiltFradragForJordbrukMv"/>
+          <xsd:element minOccurs="0" name="korrigeringISaerskiltFradragForJordbrukMv" type="KorrigeringISaerskiltFradragForJordbrukMv"/>
+          <xsd:element minOccurs="0" name="heravGrunnlagFraEgenVirksomhet" skatt:erAvledet="true" type="BeloepSomHeltall"/>
+          <xsd:element minOccurs="0" name="heravGrunnlagFraEktefelleEllerAndelISDFEllerSykepenger" skatt:erAvledet="true" type="BeloepSomHeltall"/>
+          <xsd:element minOccurs="0" name="heravJordbruksfradragKnyttetTilGrunnlagFraEgenVirksomhet" skatt:erAvledet="true" type="BeloepSomHeltall"/>
+          <xsd:element minOccurs="0" name="heravJordbruksfradragKnyttetTilGrunnlagFraEktefelleEllerSDFEllerSykepenger" skatt:erAvledet="true" type="BeloepSomHeltall"/>
+          <xsd:element name="vilkaarForJordbruksfradragErOppfylt" type="BoolskMedInnkapsling"/>
+          <xsd:element maxOccurs="unbounded" minOccurs="0" name="jordbruksfradragPerKommune" type="FradragPerKommune"/>
         </xsd:sequence>
       </xsd:extension>
     </xsd:complexContent>
@@ -2675,9 +2678,6 @@
       <xsd:element minOccurs="0" name="inntektSomIkkeInngaarIDriftsinntektFoerFordelingTilFraEktefelle" type="BeloepSomHeltallMedInnkapsling" />
       <xsd:element minOccurs="0" name="kostnadSomIkkeInngaarIDriftskostnadFoerFordelingTilFraEktefelle" type="BeloepSomHeltallMedInnkapsling" />
       <xsd:element minOccurs="0" name="leieinntektFraJordbruksdriftFraSelskapMedDeltakerfastsettingSomInngaarIDriftsinntekt" type="BeloepSomHeltallMedInnkapsling" />
-      <xsd:element minOccurs="0" name="korrigeringForInntektFraGevinstOgTapskonto" type="BeloepSomHeltallMedInnkapsling" />
-      <xsd:element minOccurs="0" name="korrigeringForInntektsfradragFraGevinstOgTapskonto" type="BeloepSomHeltallMedInnkapsling" />
-      <xsd:element minOccurs="0" name="korrigeringForInntektAvNegativSaldo" type="BeloepSomHeltallMedInnkapsling" />
     </xsd:sequence>
   </xsd:complexType>
   <xsd:complexType name="FradragPerKommune">
