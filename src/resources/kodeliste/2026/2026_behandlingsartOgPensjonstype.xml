@@ -168,11 +168,11 @@
         <spraak>nn_NO</spraak>
       </spraakTekst>
       <spraakTekst>
-        <tekst>Aktivitetspenger for unge</tekst>
+        <tekst>Activity allowance for youth</tekst>
         <spraak>en_GB</spraak>
       </spraakTekst>
       <spraakTekst>
-        <tekst>Aktivitetspenger for unge</tekst>
+        <tekst>Aktivitehtaruđat nuoraide</tekst>
         <spraak>se_NO</spraak>
       </spraakTekst>
     </visningsnavn>
@@ -6542,6 +6542,47 @@
     </kodetillegg>
   </kode>
   <kode>
+    <tekniskNavn>UNGDOMSPROGRAMYTELSE</tekniskNavn>
+    <beskrivelse>
+      <spraakTekst>
+        <tekst>Ungdomsprogramytelse</tekst>
+        <spraak>no</spraak>
+      </spraakTekst>
+    </beskrivelse>
+    <visningsnavn>
+      <spraakTekst>
+        <tekst>Ungdomsprogramytelse</tekst>
+        <spraak>nb_NO</spraak>
+      </spraakTekst>
+      <spraakTekst>
+        <tekst>Ungdomsprogramyting</tekst>
+        <spraak>nn_NO</spraak>
+      </spraakTekst>
+      <spraakTekst>
+        <tekst>Youth program benefit</tekst>
+        <spraak>en_GB</spraak>
+      </spraakTekst>
+      <spraakTekst>
+        <tekst>Nuoraidprográmmaattus</tekst>
+        <spraak>se_NO</spraak>
+      </spraakTekst>
+    </visningsnavn>
+    <kodetillegg>
+      <visningsfelt>beloep</visningsfelt>
+      <visningskategori>Lønn</visningskategori>
+      <kategori>YtelseFraOffentlige</kategori>
+      <presentasjonsrekkefoelge>148</presentasjonsrekkefoelge>
+      <loennEllerTrekkfriUtgiftsgodtgjoerelse>loennMv</loennEllerTrekkfriUtgiftsgodtgjoerelse>
+      <inngaarIPrivatforbruksberegning>ja</inngaarIPrivatforbruksberegning>
+      <beskrivelseIAMelding>ungdomsprogramytelse</beskrivelseIAMelding>
+      <minstefradrag>minstefradragIInntekt</minstefradrag>
+      <kildeskattPaaLoennRegel>diskvalifiserer</kildeskattPaaLoennRegel>
+      <fordel>kontantytelse</fordel>
+      <etterbetalingSkalOmberegnes>ja</etterbetalingSkalOmberegnes>
+      <kildeskattPaaPensjonRegel>kildeskattPensjon</kildeskattPaaPensjonRegel>
+    </kodetillegg>
+  </kode>
+  <kode>
     <tekniskNavn>UTG_GODTGJORELSE</tekniskNavn>
     <beskrivelse>
       <spraakTekst>
@@ -6778,44 +6819,69 @@
     </kodetillegg>
   </kode>
   <kode>
-    <tekniskNavn>UNGDOMSPROGRAMYTELSE</tekniskNavn>
+    <tekniskNavn>LONN_HA_MI_FO_KA_UTL</tekniskNavn>
     <beskrivelse>
       <spraakTekst>
-        <tekst>Ungdomsprogramytelse</tekst>
+        <tekst>Lønn havbruk, mineralutvinning, fornybar energi eller karbonfangst - utlending</tekst>
         <spraak>no</spraak>
       </spraakTekst>
     </beskrivelse>
     <visningsnavn>
       <spraakTekst>
-        <tekst>Ungdomsprogramytelse</tekst>
+        <tekst>Lønn opptjent på norsk sokkel som utenlandsk arbeidstaker - havbruk, mineralutvinning, fornybar energi eller karbonfangst</tekst>
         <spraak>nb_NO</spraak>
       </spraakTekst>
       <spraakTekst>
-        <tekst>Ungdomsprogramyting</tekst>
+        <tekst>Lønn opptent på norsk sokkel som utanlandsk arbeidstakar – havbruk, mineralutvinning, fornybar energi eller karbonfangst</tekst>
         <spraak>nn_NO</spraak>
       </spraakTekst>
       <spraakTekst>
-        <tekst>Youth program benefit</tekst>
+        <tekst>Income earned on the Norwegian continental shelf as a foreign worker - aquaculture, mineral recovery, renewable energy, or carbon management</tekst>
         <spraak>en_GB</spraak>
       </spraakTekst>
       <spraakTekst>
-        <tekst>Nuoraidprográmmaattus</tekst>
+        <tekst>Bálká dinejuvvon Norgga áhpeguovlluin dego olgoriikalaš bargi – mearradoallu, minerálaroggan, ođasmuvvi energiija dahje karbonačatnan</tekst>
         <spraak>se_NO</spraak>
       </spraakTekst>
     </visningsnavn>
     <kodetillegg>
       <visningsfelt>beloep</visningsfelt>
       <visningskategori>Lønn</visningskategori>
-      <kategori>YtelseFraOffentlige</kategori>
-      <presentasjonsrekkefoelge>148</presentasjonsrekkefoelge>
+      <kategori>Lønn</kategori>
+      <presentasjonsrekkefoelge>149</presentasjonsrekkefoelge>
       <loennEllerTrekkfriUtgiftsgodtgjoerelse>loennMv</loennEllerTrekkfriUtgiftsgodtgjoerelse>
       <inngaarIPrivatforbruksberegning>ja</inngaarIPrivatforbruksberegning>
-      <beskrivelseIAMelding>ungdomsprogramytelse</beskrivelseIAMelding>
+      <loenntrekkordningenRegel>Lønn</loenntrekkordningenRegel>
+      <beskrivelseIAMelding>fastloenn</beskrivelseIAMelding>
+      <beskrivelseIAMelding>timeloenn</beskrivelseIAMelding>
+      <beskrivelseIAMelding>fastTillegg</beskrivelseIAMelding>
+      <beskrivelseIAMelding>uregelmessigeTilleggKnyttetTilArbeidetTid</beskrivelseIAMelding>
+      <beskrivelseIAMelding>helligdagstillegg</beskrivelseIAMelding>
+      <beskrivelseIAMelding>uregelmessigeTilleggKnyttetTilIkkeArbeidetTid</beskrivelseIAMelding>
+      <beskrivelseIAMelding>bonus</beskrivelseIAMelding>
+      <beskrivelseIAMelding>overtidsgodtgjoerelse</beskrivelseIAMelding>
+      <beskrivelseIAMelding>sluttvederlag</beskrivelseIAMelding>
+      <beskrivelseIAMelding>feriepenger</beskrivelseIAMelding>
+      <beskrivelseIAMelding>annet</beskrivelseIAMelding>
+      <beskrivelseIAMelding>trekkILoennForFerie</beskrivelseIAMelding>
+      <beskrivelseIAMelding>honorarAkkordProsentProvisjon</beskrivelseIAMelding>
+      <beskrivelseIAMelding>fastloenn</beskrivelseIAMelding>
+      <beskrivelseIAMelding>timeloenn</beskrivelseIAMelding>
+      <beskrivelseIAMelding>fastTillegg</beskrivelseIAMelding>
+      <beskrivelseIAMelding>uregelmessigeTilleggKnyttetTilArbeidetTid</beskrivelseIAMelding>
+      <beskrivelseIAMelding>helligdagstillegg</beskrivelseIAMelding>
+      <beskrivelseIAMelding>uregelmessigeTilleggKnyttetTilIkkeArbeidetTid</beskrivelseIAMelding>
+      <beskrivelseIAMelding>bonus</beskrivelseIAMelding>
+      <beskrivelseIAMelding>overtidsgodtgjoerelse</beskrivelseIAMelding>
+      <beskrivelseIAMelding>sluttvederlag</beskrivelseIAMelding>
+      <beskrivelseIAMelding>feriepenger</beskrivelseIAMelding>
+      <beskrivelseIAMelding>annet</beskrivelseIAMelding>
+      <beskrivelseIAMelding>trekkILoennForFerie</beskrivelseIAMelding>
+      <beskrivelseIAMelding>honorarAkkordProsentProvisjon</beskrivelseIAMelding>
       <minstefradrag>minstefradragIInntekt</minstefradrag>
       <kildeskattPaaLoennRegel>diskvalifiserer</kildeskattPaaLoennRegel>
+      <skatteOgAvgiftsregel>saerskiltFradragForSjoefolk</skatteOgAvgiftsregel>
       <fordel>kontantytelse</fordel>
-      <etterbetalingSkalOmberegnes>ja</etterbetalingSkalOmberegnes>
-      <kildeskattPaaPensjonRegel>kildeskattPensjon</kildeskattPaaPensjonRegel>
     </kodetillegg>
   </kode>
   <kode>
@@ -6900,72 +6966,6 @@
       <fordel>kontantytelse</fordel>
       <etterbetalingSkalOmberegnes>ja</etterbetalingSkalOmberegnes>
       <kildeskattPaaPensjonRegel>kildeskattPensjon</kildeskattPaaPensjonRegel>
-    </kodetillegg>
-  </kode>
-  <kode>
-    <tekniskNavn>LONN_HA_MI_FO_KA_UTL</tekniskNavn>
-    <beskrivelse>
-      <spraakTekst>
-        <tekst>Lønn havbruk, mineralutvinning, fornybar energi eller karbonfangst - utlending</tekst>
-        <spraak>no</spraak>
-      </spraakTekst>
-    </beskrivelse>
-    <visningsnavn>
-      <spraakTekst>
-        <tekst>Lønn opptjent på norsk sokkel som utenlandsk arbeidstaker - havbruk, mineralutvinning, fornybar energi eller karbonfangst</tekst>
-        <spraak>nb_NO</spraak>
-      </spraakTekst>
-      <spraakTekst>
-        <tekst>Lønn opptent på norsk sokkel som utanlandsk arbeidstakar – havbruk, mineralutvinning, fornybar energi eller karbonfangst</tekst>
-        <spraak>nn_NO</spraak>
-      </spraakTekst>
-      <spraakTekst>
-        <tekst>Income earned on the Norwegian continental shelf as a foreign worker - aquaculture, mineral recovery, renewable energy, or carbon management</tekst>
-        <spraak>en_GB</spraak>
-      </spraakTekst>
-      <spraakTekst>
-        <tekst>Bálká dinejuvvon Norgga áhpeguovlluin dego olgoriikalaš bargi – mearradoallu, minerálaroggan, ođasmuvvi energiija dahje karbonačatnan</tekst>
-        <spraak>se_NO</spraak>
-      </spraakTekst>
-    </visningsnavn>
-    <kodetillegg>
-      <visningsfelt>beloep</visningsfelt>
-      <visningskategori>Lønn</visningskategori>
-      <kategori>Lønn</kategori>
-      <presentasjonsrekkefoelge>149</presentasjonsrekkefoelge>
-      <loennEllerTrekkfriUtgiftsgodtgjoerelse>loennMv</loennEllerTrekkfriUtgiftsgodtgjoerelse>
-      <inngaarIPrivatforbruksberegning>ja</inngaarIPrivatforbruksberegning>
-      <loenntrekkordningenRegel>Lønn</loenntrekkordningenRegel>
-      <beskrivelseIAMelding>fastloenn</beskrivelseIAMelding>
-      <beskrivelseIAMelding>timeloenn</beskrivelseIAMelding>
-      <beskrivelseIAMelding>fastTillegg</beskrivelseIAMelding>
-      <beskrivelseIAMelding>uregelmessigeTilleggKnyttetTilArbeidetTid</beskrivelseIAMelding>
-      <beskrivelseIAMelding>helligdagstillegg</beskrivelseIAMelding>
-      <beskrivelseIAMelding>uregelmessigeTilleggKnyttetTilIkkeArbeidetTid</beskrivelseIAMelding>
-      <beskrivelseIAMelding>bonus</beskrivelseIAMelding>
-      <beskrivelseIAMelding>overtidsgodtgjoerelse</beskrivelseIAMelding>
-      <beskrivelseIAMelding>sluttvederlag</beskrivelseIAMelding>
-      <beskrivelseIAMelding>feriepenger</beskrivelseIAMelding>
-      <beskrivelseIAMelding>annet</beskrivelseIAMelding>
-      <beskrivelseIAMelding>trekkILoennForFerie</beskrivelseIAMelding>
-      <beskrivelseIAMelding>honorarAkkordProsentProvisjon</beskrivelseIAMelding>
-      <beskrivelseIAMelding>fastloenn</beskrivelseIAMelding>
-      <beskrivelseIAMelding>timeloenn</beskrivelseIAMelding>
-      <beskrivelseIAMelding>fastTillegg</beskrivelseIAMelding>
-      <beskrivelseIAMelding>uregelmessigeTilleggKnyttetTilArbeidetTid</beskrivelseIAMelding>
-      <beskrivelseIAMelding>helligdagstillegg</beskrivelseIAMelding>
-      <beskrivelseIAMelding>uregelmessigeTilleggKnyttetTilIkkeArbeidetTid</beskrivelseIAMelding>
-      <beskrivelseIAMelding>bonus</beskrivelseIAMelding>
-      <beskrivelseIAMelding>overtidsgodtgjoerelse</beskrivelseIAMelding>
-      <beskrivelseIAMelding>sluttvederlag</beskrivelseIAMelding>
-      <beskrivelseIAMelding>feriepenger</beskrivelseIAMelding>
-      <beskrivelseIAMelding>annet</beskrivelseIAMelding>
-      <beskrivelseIAMelding>trekkILoennForFerie</beskrivelseIAMelding>
-      <beskrivelseIAMelding>honorarAkkordProsentProvisjon</beskrivelseIAMelding>
-      <minstefradrag>minstefradragIInntekt</minstefradrag>
-      <kildeskattPaaLoennRegel>diskvalifiserer</kildeskattPaaLoennRegel>
-      <skatteOgAvgiftsregel>saerskiltFradragForSjoefolk</skatteOgAvgiftsregel>
-      <fordel>kontantytelse</fordel>
     </kodetillegg>
   </kode>
 </kodeliste>
