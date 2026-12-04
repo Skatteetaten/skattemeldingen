@@ -34,12 +34,9 @@ object InntektOgUnderskuddKalkyler : HarKalkylesamling {
         val inntektEllerUnderskudd = modell.inntektOgUnderskudd.naeringsinntekt -
             modell.inntektOgUnderskudd.underskudd
         hvis (inntektEllerUnderskudd.harVerdi()) {
-            val tilleggOgFradragPgaRentebegrensning = forekomsterAv(modell.rentebegrensning) der {
-                forekomstType.deltakerrolle likEnAv listOf(Deltakerrolle.ordinaerDeltaker, Deltakerrolle.annenDeltakerINokus)
-            } summerVerdiFraHverForekomst {
-                forekomstType.beregningsgrunnlagTilleggEllerFradragIInntekt_aaretsTilleggIInntekt -
-                    forekomstType.beregningsgrunnlagTilleggEllerFradragIInntekt_aaretsFradragIInntekt
-            }
+            val tilleggOgFradragPgaRentebegrensning = tilleggOgFradragPgaRentebegrensningFastland(
+                Deltakerrolle.ordinaerDeltaker, Deltakerrolle.annenDeltakerINokus
+            )
             val inntektEllerUnderskuddPlussTilleggOgFradragPgaRentebegrensning = inntektEllerUnderskudd +
                 tilleggOgFradragPgaRentebegrensning
 
@@ -58,12 +55,7 @@ object InntektOgUnderskuddKalkyler : HarKalkylesamling {
     internal val samletInntektEllerUnderskuddForSelskapMedDeltakerIRederiskatteordning =
         kalkyle("samletInntektEllerUnderskuddForSelskapMedDeltakerIRederiskatteordning") {
             hvis(harDeltakerOmfattetAvRederiskatteordning()) {
-                val tilleggOgFradragPgaRentebegrensning = forekomsterAv(modell.rentebegrensning) der {
-                    forekomstType.deltakerrolle lik Deltakerrolle.deltakerErRederi
-                } summerVerdiFraHverForekomst {
-                    forekomstType.beregningsgrunnlagTilleggEllerFradragIInntekt_aaretsTilleggIInntekt -
-                        forekomstType.beregningsgrunnlagTilleggEllerFradragIInntekt_aaretsFradragIInntekt
-                }
+                val tilleggOgFradragPgaRentebegrensning = tilleggOgFradragPgaRentebegrensningFastland(Deltakerrolle.deltakerErRederi)
                 val beregnetFinansinntekt = modell.rederiskatteordning_finansinntektOgFinansunderskudd.samletFinansinntekt -
                     modell.rederiskatteordning_finansinntektOgFinansunderskudd.samletFinansunderskudd +
                     tilleggOgFradragPgaRentebegrensning
@@ -79,12 +71,7 @@ object InntektOgUnderskuddKalkyler : HarKalkylesamling {
     internal val samletInntektEllerUnderskuddForSelskapMedDeltakerINokus =
         kalkyle("samletInntektEllerUnderskuddForSelskapMedDeltakerINokus") {
             hvis(erNokus()) {
-                val tilleggOgFradragPgaRentebegrensning = forekomsterAv(modell.rentebegrensning) der {
-                    forekomstType.deltakerrolle lik Deltakerrolle.personligDeltakerINokus
-                } summerVerdiFraHverForekomst {
-                    forekomstType.beregningsgrunnlagTilleggEllerFradragIInntekt_aaretsTilleggIInntekt -
-                        forekomstType.beregningsgrunnlagTilleggEllerFradragIInntekt_aaretsFradragIInntekt
-                }
+                val tilleggOgFradragPgaRentebegrensning = tilleggOgFradragPgaRentebegrensningFastland(Deltakerrolle.personligDeltakerINokus)
                 val inntektEllerUnderskudd = modell.inntektOgUnderskudd.inntektOgUnderskuddForSelskapMedPersonligDeltakerINokus_naeringsinntekt -
                     modell.inntektOgUnderskudd.inntektOgUnderskuddForSelskapMedPersonligDeltakerINokus_underskudd +
                     tilleggOgFradragPgaRentebegrensning

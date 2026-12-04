@@ -198,14 +198,14 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaende2023 : HarKalkylesam
 
     val nettoRentekostnadBeregningsgrunnlagTilleggEllerFradragIInntektKalkyle =
         kalkyle("nettoRentekostnadBeregningsgrunnlagTilleggEllerFradragIInntekt") {
-            settUniktFelt(BegrensningAvRentefradragIKonsernOgMellomNaerstaaende.forekomstType.beregningsgrunnlagTilleggEllerFradragIInntekt_nettoRentekostnad) {
+            settUniktFelt(BegrensningAvRentefradragIKonsernOgMellomNaerstaaendeFelles2023Til2025.forekomstType.beregningsgrunnlagTilleggEllerFradragIInntekt_nettoRentekostnad) {
                 if (
-                    BegrensningAvRentefradragIKonsernOgMellomNaerstaaende.forekomstType.grunnlagForBeregningAvSelskapetsNettoRentekostnad_nettoRentekostnad.harIkkeVerdi() &&
-                    BegrensningAvRentefradragIKonsernOgMellomNaerstaaende.forekomstType.erKonsernIhtRegelverkForRentebegrensning.harVerdi()
+                    BegrensningAvRentefradragIKonsernOgMellomNaerstaaendeFelles2023Til2025.forekomstType.grunnlagForBeregningAvSelskapetsNettoRentekostnad_nettoRentekostnad.harIkkeVerdi() &&
+                    BegrensningAvRentefradragIKonsernOgMellomNaerstaaendeFelles2023Til2025.forekomstType.erKonsernIhtRegelverkForRentebegrensning.harVerdi()
                 ) {
                     BigDecimal.ZERO
                 } else {
-                    BegrensningAvRentefradragIKonsernOgMellomNaerstaaende.forekomstType.grunnlagForBeregningAvSelskapetsNettoRentekostnad_nettoRentekostnad.tall() medMinimumsverdi 0
+                    BegrensningAvRentefradragIKonsernOgMellomNaerstaaendeFelles2023Til2025.forekomstType.grunnlagForBeregningAvSelskapetsNettoRentekostnad_nettoRentekostnad.tall() medMinimumsverdi 0
                 }
             }
         }

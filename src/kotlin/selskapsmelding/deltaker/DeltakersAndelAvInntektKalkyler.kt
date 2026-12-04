@@ -24,6 +24,7 @@ import no.skatteetaten.fastsetting.formueinntekt.skattemelding.selskapsmelding.s
 import no.skatteetaten.fastsetting.formueinntekt.skattemelding.selskapsmelding.sdf.beregning.erFinansskattepliktig
 import no.skatteetaten.fastsetting.formueinntekt.skattemelding.selskapsmelding.sdf.beregning.erNokus
 import no.skatteetaten.fastsetting.formueinntekt.skattemelding.selskapsmelding.sdf.modell
+import no.skatteetaten.fastsetting.formueinntekt.skattemelding.selskapsmelding.sdf.modellV4
 
 object DeltakersAndelAvInntektKalkyler : HarKalkylesamling {
 
@@ -688,12 +689,22 @@ object DeltakersAndelAvInntektKalkyler : HarKalkylesamling {
     private fun ForekomstKontekst<v5.deltakerForekomst>.deltakersAndelAvInntektIProsent() =
         forekomstType.deltakersAndelAvInntektIProsent.prosent() ?: forekomstType.selskapsandelIProsent.prosent()
 
-    private fun GeneriskModellKontekst.aaretsTilleggEllerFradragIInntekt() = forekomsterAv(modell.rentebegrensning) der {
-        forekomstType.deltakerrolle lik Deltakerrolle.deltakerErRederi
-    } summerVerdiFraHverForekomst {
-        forekomstType.beregningsgrunnlagTilleggEllerFradragIInntekt_aaretsTilleggIInntekt.tall() -
-            forekomstType.beregningsgrunnlagTilleggEllerFradragIInntekt_aaretsFradragIInntekt.tall()
-    }
+    private fun GeneriskModellKontekst.aaretsTilleggEllerFradragIInntekt() =
+        if (inntektsaar.tekniskInntektsaar >= 2026) {
+            forekomsterAv(modell.rentebegrensningFastland) der {
+                forekomstType.deltakerrolle lik Deltakerrolle.deltakerErRederi
+            } summerVerdiFraHverForekomst {
+                forekomstType.beregningsgrunnlagTilleggEllerFradragIInntekt_aaretsTilleggIInntekt.tall() -
+                    forekomstType.beregningsgrunnlagTilleggEllerFradragIInntekt_aaretsFradragIInntekt.tall()
+            }
+        } else {
+            forekomsterAv(modellV4.rentebegrensning) der {
+                forekomstType.deltakerrolle lik Deltakerrolle.deltakerErRederi
+            } summerVerdiFraHverForekomst {
+                forekomstType.beregningsgrunnlagTilleggEllerFradragIInntekt_aaretsTilleggIInntekt.tall() -
+                    forekomstType.beregningsgrunnlagTilleggEllerFradragIInntekt_aaretsFradragIInntekt.tall()
+            }
+        }
 
     override fun kalkylesamling(): Kalkylesamling {
         return Kalkylesamling(

@@ -23,7 +23,7 @@ private const val UNNTAKSREGEL_PAA_NASJONALTNIVAA = "unntaksregelPaaNasjonaltNiv
 object BegrensningAvRentefradragIKonsernOgMellomNaerstaaende : HarKalkylesamling {
 
     val samletRentekostnadOgGarantiprovisjonKalkyle = kalkyle("samletRentekostnadOgGarantiprovisjon") {
-        forAlleForekomsterAv(modell.rentebegrensning) {
+        forAlleForekomsterAv(modell.rentebegrensningFastland) {
             val samletRentekostnadOgGarantiprovisjon =
                 forekomstType.grunnlagForBeregningAvSelskapetsNettoRentekostnad_totalRentekostnad +
                     forekomstType.grunnlagForBeregningAvSelskapetsNettoRentekostnad_garantiprovisjonForGjeld
@@ -53,7 +53,7 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaende : HarKalkylesamling
     }
 
     val andelAvRentekostnadSelskapMvISammeKonsernKalkyle = kalkyle("andelAvRentekostnadSelskapMvISammeKonsern") {
-        forAlleForekomsterAv(modell.rentebegrensning) {
+        forAlleForekomsterAv(modell.rentebegrensningFastland) {
             val samletGjeldTilNaerstaaende =
                 forekomstType.filialensRentekostnadOgGarantiprovisjonTilSelskapMvISammeIKonsern_samletGjeldTilNaerstaaendeVedInngangenTilInntektsaaret +
                     forekomstType.filialensRentekostnadOgGarantiprovisjonTilSelskapMvISammeIKonsern_samletGjeldTilNaerstaaendeVedUtgangenAvInntektsaaret
@@ -70,7 +70,7 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaende : HarKalkylesamling
     }
 
     val andelAvRentekostnadAnnenNaerstaaendePartKalkyle = kalkyle("andelAvRentekostnadAnnenNaerstaaendePart") {
-        forAlleForekomsterAv(modell.rentebegrensning) {
+        forAlleForekomsterAv(modell.rentebegrensningFastland) {
             val samletGjeldTilNaerstaaende =
                 forekomstType.filialensRentekostnadOgGarantiprovisjonTilAnnenNaerstaaendePartUtenforKonsern_samletGjeldTilNaerstaaendeVedInngangenTilInntektsaaret +
                     forekomstType.filialensRentekostnadOgGarantiprovisjonTilAnnenNaerstaaendePartUtenforKonsern_samletGjeldTilNaerstaaendeVedUtgangenAvInntektsaaret
@@ -87,7 +87,7 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaende : HarKalkylesamling
     }
 
     val nettoRentekostnadKalkyle = kalkyle("nettoRentekostnad") {
-        forAlleForekomsterAv(modell.rentebegrensning) {
+        forAlleForekomsterAv(modell.rentebegrensningFastland) {
             settFelt(forekomstType.grunnlagForBeregningAvSelskapetsNettoRentekostnad_nettoRentekostnad) {
                 forekomstType.grunnlagForBeregningAvSelskapetsNettoRentekostnad_totalRentekostnad +
                     forekomstType.grunnlagForBeregningAvSelskapetsNettoRentekostnad_garantiprovisjonForGjeld -
@@ -101,7 +101,7 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaende : HarKalkylesamling
     }
 
     val totalRentekostnadBetaltTilSelskapMvISammeKonsernKalkyle = kalkyle("totalRentekostnadBetaltTilSelskapMvISammeKonsern") {
-        forAlleForekomsterAv(modell.rentebegrensning) {
+        forAlleForekomsterAv(modell.rentebegrensningFastland) {
             settFelt(forekomstType.grunnlagForBeregningAvSelskapetsNettoRentekostnadTilNaerstaaendeMv_totalRentekostnadBetaltTilSelskapMvISammeKonsern) {
                 val rentekostnaderTransaksjonerTilEllerFraNaerstaaendeMv =
                     forekomsterAv(forekomstType.grunnlagForBeregningAvSelskapetsNettoRentekostnadTilNaerstaaendeMv_transaksjonTilEllerFraNaerstaaendeMv) summerVerdiFraHverForekomst {
@@ -125,7 +125,7 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaende : HarKalkylesamling
     }
 
     val totalRenteinntektMottattFraSelskapMvISammeKonsernKalkyle = kalkyle("totalRenteinntektMottattFraSelskapMvISammeKonsern") {
-        forAlleForekomsterAv(modell.rentebegrensning) {
+        forAlleForekomsterAv(modell.rentebegrensningFastland) {
             settFelt(forekomstType.grunnlagForBeregningAvSelskapetsNettoRentekostnadTilNaerstaaendeMv_totalRenteinntektMottattFraSelskapMvISammeKonsern) {
                 val renteinntekterTransaksjonerTilEllerFraNaerstaaendeMv =
                     forekomsterAv(forekomstType.grunnlagForBeregningAvSelskapetsNettoRentekostnadTilNaerstaaendeMv_transaksjonTilEllerFraNaerstaaendeMv) summerVerdiFraHverForekomst {
@@ -141,7 +141,7 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaende : HarKalkylesamling
     }
 
     val totalRentekostnadBetaltTilAnnenNaerstaaendePartKalkyle = kalkyle("totalRentekostnadBetaltTilAnnenNaerstaaendePart") {
-        forAlleForekomsterAv(modell.rentebegrensning) {
+        forAlleForekomsterAv(modell.rentebegrensningFastland) {
             settFelt(forekomstType.grunnlagForBeregningAvSelskapetsNettoRentekostnadTilNaerstaaendeMv_totalRentekostnadBetaltTilAnnenNaerstaaendePart) {
                 val rentekostnaderTransaksjonerTilEllerFraNaerstaaendeMv =
                     forekomsterAv(forekomstType.grunnlagForBeregningAvSelskapetsNettoRentekostnadTilNaerstaaendeMv_transaksjonTilEllerFraNaerstaaendeMv) summerVerdiFraHverForekomst {
@@ -165,7 +165,7 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaende : HarKalkylesamling
     }
 
     val totalRenteinntektMottattFraAnnenNaerstaaendePartKalkyle = kalkyle("totalRenteinntektMottattFraAnnenNaerstaaendePart") {
-        forAlleForekomsterAv(modell.rentebegrensning) {
+        forAlleForekomsterAv(modell.rentebegrensningFastland) {
             settFelt(forekomstType.grunnlagForBeregningAvSelskapetsNettoRentekostnadTilNaerstaaendeMv_totalRenteinntektMottattFraAnnenNaerstaaendePart) {
                 val renteinntekterTransaksjonerTilEllerFraNaerstaaendeMv =
                     forekomsterAv(forekomstType.grunnlagForBeregningAvSelskapetsNettoRentekostnadTilNaerstaaendeMv_transaksjonTilEllerFraNaerstaaendeMv) summerVerdiFraHverForekomst {
@@ -181,7 +181,7 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaende : HarKalkylesamling
     }
 
     val totalNettoRentekostnadTilSelskapISammeKonsernKalkyle = kalkyle("totalNettoRentekostnadTilSelskapISammeKonsern") {
-        forAlleForekomsterAv(modell.rentebegrensning) {
+        forAlleForekomsterAv(modell.rentebegrensningFastland) {
             settFelt(forekomstType.grunnlagForBeregningAvSelskapetsNettoRentekostnadTilNaerstaaendeMv_totalNettoRentekostnadTilSelskapISammeKonsern) {
                 forekomstType.grunnlagForBeregningAvSelskapetsNettoRentekostnadTilNaerstaaendeMv_totalRentekostnadBetaltTilSelskapMvISammeKonsern -
                     forekomstType.grunnlagForBeregningAvSelskapetsNettoRentekostnadTilNaerstaaendeMv_totalRenteinntektMottattFraSelskapMvISammeKonsern
@@ -190,7 +190,7 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaende : HarKalkylesamling
     }
 
     val nettoRentekostnadTilAnnenNaerstaaendePartUtenforKonsernKalkyle = kalkyle("nettoRentekostnadTilAnnenNaerstaaendePartUtenforKonsern") {
-        forAlleForekomsterAv(modell.rentebegrensning) {
+        forAlleForekomsterAv(modell.rentebegrensningFastland) {
             settFelt(forekomstType.grunnlagForBeregningAvSelskapetsNettoRentekostnadTilNaerstaaendeMv_nettoRentekostnadTilAnnenNaerstaaendePartUtenforKonsern) {
                 forekomstType.grunnlagForBeregningAvSelskapetsNettoRentekostnadTilNaerstaaendeMv_totalRentekostnadBetaltTilAnnenNaerstaaendePart -
                     forekomstType.grunnlagForBeregningAvSelskapetsNettoRentekostnadTilNaerstaaendeMv_totalRenteinntektMottattFraAnnenNaerstaaendePart
@@ -199,7 +199,7 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaende : HarKalkylesamling
     }
 
     val totalNettoRentekostnadTilNaerstaaendeMvKalkyle = kalkyle("totalNettoRentekostnadTilNaerstaaendeMv") {
-        forAlleForekomsterAv(modell.rentebegrensning) {
+        forAlleForekomsterAv(modell.rentebegrensningFastland) {
             settFelt(forekomstType.grunnlagForBeregningAvSelskapetsNettoRentekostnadTilNaerstaaendeMv_totalNettoRentekostnaderTilNaerstaaendeMv) {
                 forekomstType.grunnlagForBeregningAvSelskapetsNettoRentekostnadTilNaerstaaendeMv_totalNettoRentekostnadTilSelskapISammeKonsern +
                     forekomstType.grunnlagForBeregningAvSelskapetsNettoRentekostnadTilNaerstaaendeMv_nettoRentekostnadTilAnnenNaerstaaendePartUtenforKonsern
@@ -218,7 +218,7 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaende : HarKalkylesamling
         val inntektForSelskapMedPersonligDeltakerINokus = modell.inntektOgUnderskudd.inntektOgUnderskuddForSelskapMedPersonligDeltakerINokus_naeringsinntekt.tall()
         val underskuddForSelskapMedPersonligDeltakerINokus = modell.inntektOgUnderskudd.inntektOgUnderskuddForSelskapMedPersonligDeltakerINokus_underskudd.tall()
 
-        forekomsterAv(modell.rentebegrensning) der {
+        forekomsterAv(modell.rentebegrensningFastland) der {
             erSdf || (erNokus && forekomstType.deltakerrolle ulik Deltakerrolle.ordinaerDeltaker)
         } forHverForekomst {
             val inntektEllerUnderskudd = if (erNokus && forekomstType.deltakerrolle lik Deltakerrolle.personligDeltakerINokus) {
@@ -246,7 +246,7 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaende : HarKalkylesamling
     val nettoRentekostnadBeregningsgrunnlagTilleggEllerFradragIInntektKalkyle =
         kalkyle("nettoRentekostnadBeregningsgrunnlagTilleggEllerFradragIInntekt") {
             val inntektsaar = inntektsaar
-            forAlleForekomsterAv(modell.rentebegrensning) {
+            forAlleForekomsterAv(modell.rentebegrensningFastland) {
 
                 settFelt(forekomstType.beregningsgrunnlagTilleggEllerFradragIInntekt_nettoRentekostnad) {
                     if (inntektsaar.gjeldendeInntektsaar <= 2024 &&
@@ -263,7 +263,7 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaende : HarKalkylesamling
 
     val rentefradragsrammeKalkyle = kalkyle("rentefradragsramme") {
         val satser = satser!!
-        forAlleForekomsterAv(modell.rentebegrensning) {
+        forAlleForekomsterAv(modell.rentebegrensningFastland) {
             hvis(forekomstType.beregningsgrunnlagForRentefradragsramme_grunnlagForRentefradragsramme.erPositiv()) {
                 settFelt(forekomstType.beregningsgrunnlagTilleggEllerFradragIInntekt_rentefradragsramme) {
                     (forekomstType.beregningsgrunnlagForRentefradragsramme_grunnlagForRentefradragsramme * satser.sats(
@@ -284,7 +284,7 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaende : HarKalkylesamling
 
     val differanseMellomNettoRentekostnadOgRentefradragsrammenKalkyle = kalkyle("differanseMellomNettoRentekostnadOgRentefradragsrammen") {
         val inntektsaar = inntektsaar
-        forAlleForekomsterAv(modell.rentebegrensning) {
+        forAlleForekomsterAv(modell.rentebegrensningFastland) {
             hvis(
                 inntektsaar.gjeldendeInntektsaar < 2025
                     || forekomstType.beregningsgrunnlagTilleggEllerFradragIInntekt_nettoRentekostnad.harVerdi()
@@ -300,7 +300,7 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaende : HarKalkylesamling
     val tilleggIInntektSomFoelgeAvAtNettoRentekostnadOverstigerRentefradragsrammenKalkyle =
         kalkyle("tilleggIInntektSomFoelgeAvAtNettoRentekostnadOverstigerRentefradragsrammenKalkyle") {
             val inntektsaar = inntektsaar
-            forAlleForekomsterAv(modell.rentebegrensning) {
+            forAlleForekomsterAv(modell.rentebegrensningFastland) {
                 hvis(forekomstType.erKonsernIhtRegelverkForRentebegrensning.erUsann()) {
                     settFelt(forekomstType.beregningsgrunnlagTilleggEllerFradragIInntekt_tilleggIInntektSomFoelgeAvAtNettoRentekostnadOverstigerRentefradragsramme) {
                         if (forekomstType.grunnlagForBeregningAvSelskapetsNettoRentekostnad_nettoRentekostnad mindreEllerLik this@kalkyle.satser!!.sats(
@@ -349,32 +349,32 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaende : HarKalkylesamling
     val tilbakefoertTilleggIInntektForSelskapIKonsernMvKalkyle =
         kalkyle("tilbakefoertTilleggIInntektForSelskapIKonsernMv") {
             val harUnntakForRentebegrensningSkalBekreftesAvRevisor =
-                modell.unntakForRentebegrensning.unntakForRentebegrensningSkalBekreftesAvRevisor.erSann()
+                modell.unntakForRentebegrensningFastland.unntakForRentebegrensningSkalBekreftesAvRevisor.erSann()
             val harUnntaksregelPaaSelskapsnivaa =
-                modell.unntakForRentebegrensning.anvendtUnntaksregel_unntaksregeltype.verdi() == UNNTAKSREGEL_PAA_SELSKAPSNIVAA
+                modell.unntakForRentebegrensningFastland.anvendtUnntaksregel_unntaksregeltype.verdi() == UNNTAKSREGEL_PAA_SELSKAPSNIVAA
             val harUnntaksregelPaaNasjonaltNivaa =
-                modell.unntakForRentebegrensning.anvendtUnntaksregel_unntaksregeltype.verdi() == UNNTAKSREGEL_PAA_NASJONALTNIVAA
+                modell.unntakForRentebegrensningFastland.anvendtUnntaksregel_unntaksregeltype.verdi() == UNNTAKSREGEL_PAA_NASJONALTNIVAA
             val harEgenkapitalVedUtgangenAvRegnskapsaaretFoerInntektsaaret =
-                modell.unntakForRentebegrensning.opplysningerOmSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_egenkapitalVedUtgangenAvRegnskapsaaretFoerInntektsaaret.harVerdi()
+                modell.unntakForRentebegrensningFastland.opplysningerOmSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_egenkapitalVedUtgangenAvRegnskapsaaretFoerInntektsaaret.harVerdi()
             val balansesumVedUtgangenAvRegnskapsaaretFoerInntektsaaret =
-                modell.unntakForRentebegrensning.opplysningerOmSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_balansesumVedUtgangenAvRegnskapsaaretFoerInntektsaaret.harVerdi()
+                modell.unntakForRentebegrensningFastland.opplysningerOmSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_balansesumVedUtgangenAvRegnskapsaaretFoerInntektsaaret.harVerdi()
             val harPositivEllerNegativEgenkapitalIKonsernregnskapGlobalt = (
-                modell.unntakForRentebegrensning.konsernregnskapOgEgenkapitalandelIKonsern_positivEgenkapitalIKonsernregnskapGlobalt.harVerdi()
-                    || modell.unntakForRentebegrensning.konsernregnskapOgEgenkapitalandelIKonsern_negativEgenkapitalIKonsernregnskapGlobalt.harVerdi()
+                modell.unntakForRentebegrensningFastland.konsernregnskapOgEgenkapitalandelIKonsern_positivEgenkapitalIKonsernregnskapGlobalt.harVerdi()
+                    || modell.unntakForRentebegrensningFastland.konsernregnskapOgEgenkapitalandelIKonsern_negativEgenkapitalIKonsernregnskapGlobalt.harVerdi()
                 )
             val harBalansesumIKonsernregnskapGlobalt =
-                modell.unntakForRentebegrensning.konsernregnskapOgEgenkapitalandelIKonsern_balansesumIKonsernregnskapGlobalt.harVerdi()
-            val erHelnorskKonsern = modell.unntakForRentebegrensning.anvendtUnntaksregel_erHelnorskKonsern.erSann()
-            val harSelskapetErInkludertIAnnenInnrapportering = modell.unntakForRentebegrensning.anvendtUnntaksregel_selskapetErInkludertIAnnenInnrapportering.erSann()
-            val harIdentifikator = modell.unntakForRentebegrensning.anvendtUnntaksregel_annetSelskapSomRapportererPaaVegneAvKonsern_identifikator.harVerdi()
-            val harBalansesumVedUtgangenAvRegnskapsaaretFoerInntektsaaret = modell.unntakForRentebegrensning.opplysningerOmSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_balansesumVedUtgangenAvRegnskapsaaretFoerInntektsaaret.harVerdi()
+                modell.unntakForRentebegrensningFastland.konsernregnskapOgEgenkapitalandelIKonsern_balansesumIKonsernregnskapGlobalt.harVerdi()
+            val erHelnorskKonsern = modell.unntakForRentebegrensningFastland.anvendtUnntaksregel_erHelnorskKonsern.erSann()
+            val harSelskapetErInkludertIAnnenInnrapportering = modell.unntakForRentebegrensningFastland.anvendtUnntaksregel_selskapetErInkludertIAnnenInnrapportering.erSann()
+            val harIdentifikator = modell.unntakForRentebegrensningFastland.anvendtUnntaksregel_annetSelskapSomRapportererPaaVegneAvKonsern_identifikator.harVerdi()
+            val harBalansesumVedUtgangenAvRegnskapsaaretFoerInntektsaaret = modell.unntakForRentebegrensningFastland.opplysningerOmSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_balansesumVedUtgangenAvRegnskapsaaretFoerInntektsaaret.harVerdi()
             val egenkapitalandelForSelskapetEllerNorskDelAvKonsernetSoerst =
-                (modell.unntakForRentebegrensning.opplysningerOmSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_egenkapitalandelForSelskapetEllerNorskDelAvKonsernet + 2) stoerreEllerLik modell.unntakForRentebegrensning.konsernregnskapOgEgenkapitalandelIKonsern_egenkapitalandelIKonsernregnskap
-            val harAnnetSelskapINorskDelAvEllerInnenlandskKonsernSelskapetsOrganisasjonsnummer = finnForekomsterMed(modell.unntakForRentebegrensning.anvendtUnntaksregel_annetSelskapINorskDelAvEllerInnenlandskKonsern) {
+                (modell.unntakForRentebegrensningFastland.opplysningerOmSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_egenkapitalandelForSelskapetEllerNorskDelAvKonsernet + 2) stoerreEllerLik modell.unntakForRentebegrensningFastland.konsernregnskapOgEgenkapitalandelIKonsern_egenkapitalandelIKonsernregnskap
+            val harAnnetSelskapINorskDelAvEllerInnenlandskKonsernSelskapetsOrganisasjonsnummer = finnForekomsterMed(modell.unntakForRentebegrensningFastland.anvendtUnntaksregel_annetSelskapINorskDelAvEllerInnenlandskKonsern) {
                 forekomstType.selskapetsOrganisasjonsnummer.harVerdi()
             }.isNotEmpty()
 
-            forAlleForekomsterAv(modell.rentebegrensning) {
+            forAlleForekomsterAv(modell.rentebegrensningFastland) {
                 hvis(
                     forekomstType.beregningsgrunnlagTilleggEllerFradragIInntekt_tilleggIInntektSomFoelgeAvAtNettoRentekostnadOverstigerRentefradragsramme.erPositiv()
                         && forekomstType.erKonsernIhtRegelverkForRentebegrensning.erSann()
@@ -433,8 +433,8 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaende : HarKalkylesamling
 
     val korrigertRentestoerrelse = kalkyle("korrigertRentestoerrelse") {
         val inntektsaar = inntektsaar
-        var harUnntaksregel = modell.unntakForRentebegrensning.anvendtUnntaksregel_unntaksregeltype.harVerdi()
-        forAlleForekomsterAv(modell.rentebegrensning) {
+        var harUnntaksregel = modell.unntakForRentebegrensningFastland.anvendtUnntaksregel_unntaksregeltype.harVerdi()
+        forAlleForekomsterAv(modell.rentebegrensningFastland) {
             val skalSetteFelt2024 = inntektsaar.gjeldendeInntektsaar <= 2024 &&
                 forekomstType.erKonsernIhtRegelverkForRentebegrensning.erSann() &&
                 (forekomstType.harRentekostnadLavereEnnTerskelbeloepPerNorskDelAvKonsern.erSann() &&
@@ -449,15 +449,15 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaende : HarKalkylesamling
 
             hvis(skalSetteFelt2024 || skalSetteFelt2025) {
                 var verdi =
-                    modell.rentebegrensning.grunnlagForBeregningAvSelskapetsNettoRentekostnad_nettoRentekostnad.tall()
+                    modell.rentebegrensningFastland.grunnlagForBeregningAvSelskapetsNettoRentekostnad_nettoRentekostnad.tall()
                 val totalNettoRentekostnadTilSelskapISammeKonsern =
-                    modell.rentebegrensning.grunnlagForBeregningAvSelskapetsNettoRentekostnadTilNaerstaaendeMv_totalNettoRentekostnadTilSelskapISammeKonsern.tall()
+                    modell.rentebegrensningFastland.grunnlagForBeregningAvSelskapetsNettoRentekostnadTilNaerstaaendeMv_totalNettoRentekostnadTilSelskapISammeKonsern.tall()
 
                 if (totalNettoRentekostnadTilSelskapISammeKonsern.erNegativ()) {
                     verdi -= totalNettoRentekostnadTilSelskapISammeKonsern
                 }
                 hvis(verdi.erPositiv()) {
-                    settFelt(modell.rentebegrensning.beregningsgrunnlagTilleggEllerFradragIInntekt_korrigertRentestoerrelse) {
+                    settFelt(modell.rentebegrensningFastland.beregningsgrunnlagTilleggEllerFradragIInntekt_korrigertRentestoerrelse) {
                         verdi
                     }
                 }
@@ -469,7 +469,7 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaende : HarKalkylesamling
         kalkyle("tilleggIInntektForSelskapIKonsernMvSomFaarAvskaaretFradragForRenterTilAndreNaerstaaende") {
             val inntektsaar = inntektsaar
             val satser = satser!!
-            forAlleForekomsterAv(modell.rentebegrensning) {
+            forAlleForekomsterAv(modell.rentebegrensningFastland) {
                 val skalSetteFelt2024 = inntektsaar.gjeldendeInntektsaar <= 2024
                     && forekomstType.erKonsernIhtRegelverkForRentebegrensning.erSann()
                     && forekomstType.beregningsgrunnlagTilleggEllerFradragIInntekt_korrigertRentestoerrelse.harVerdi()
@@ -513,7 +513,7 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaende : HarKalkylesamling
         }
 
     val aaretsTilleggIInntektKalkyle = kalkyle("aaretsTilleggIInntekt") {
-        forAlleForekomsterAv(modell.rentebegrensning) {
+        forAlleForekomsterAv(modell.rentebegrensningFastland) {
             settFelt(forekomstType.beregningsgrunnlagTilleggEllerFradragIInntekt_aaretsTilleggIInntekt) {
                 (forekomstType.beregningsgrunnlagTilleggEllerFradragIInntekt_tilleggIInntektSomFoelgeAvAtNettoRentekostnadOverstigerRentefradragsramme -
                     forekomstType.beregningsgrunnlagTilleggEllerFradragIInntekt_tilbakefoertTilleggIInntektForSelskapIKonsernMv +
@@ -523,7 +523,7 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaende : HarKalkylesamling
     }
 
     val aaretsFradragIInntektKalkyle = kalkyle("aaretsFradragIInntekt") {
-        forAlleForekomsterAv(modell.rentebegrensning) {
+        forAlleForekomsterAv(modell.rentebegrensningFastland) {
             hvis(forekomstType.beregningsgrunnlagTilleggEllerFradragIInntekt_differanseMellomNettoRentekostnadOgRentefradragsrammen mindreEllerLik 0 &&
                 (forekomstType.beregningsgrunnlagTilleggEllerFradragIInntekt_aaretsTilleggIInntekt lik 0 ||
                     forekomstType.beregningsgrunnlagTilleggEllerFradragIInntekt_aaretsTilleggIInntekt.harIkkeVerdi())) {
@@ -545,7 +545,7 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaende : HarKalkylesamling
     }
 
     val tilleggEllerFradragIInntektSomFoelgeAvRentebegrensningKalkyle = kalkyle("tilleggIInntektSomFoelgeAvRentebegrensning") {
-        forAlleForekomsterAv(modell.rentebegrensning) {
+        forAlleForekomsterAv(modell.rentebegrensningFastland) {
             val tilleggEllerFradragIInntektSomFoelgeAvRentebegrensning =
                 forekomstType.beregningsgrunnlagTilleggEllerFradragIInntekt_aaretsTilleggIInntekt -
                     forekomstType.beregningsgrunnlagTilleggEllerFradragIInntekt_aaretsFradragIInntekt
@@ -562,7 +562,7 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaende : HarKalkylesamling
     }
 
     val fremfoertRentefradragFraTidligereAarInnenforAaretsTillatteRentefradragKalkyle = kalkyle("fremfoertRentefradragFraTidligereAarInnenforAaretsTillatteRentefradrag") {
-        forAlleForekomsterAv(modell.rentebegrensning) {
+        forAlleForekomsterAv(modell.rentebegrensningFastland) {
             val sumFremfoertRentefradragFraTidligereAar =
                 forekomsterAv(forekomstType.rentefradragTilFremfoeringTidligereAar) summerVerdiFraHverForekomst {
                     forekomstType.fremfoertRentefradragFraTidligereAar.tall()
@@ -590,7 +590,7 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaende : HarKalkylesamling
 
 
             val satser = satser!!
-            forAlleForekomsterAv(modell.rentebegrensning) {
+            forAlleForekomsterAv(modell.rentebegrensningFastland) {
                 hvis(erNokus && (forekomstType.deltakerrolle lik Deltakerrolle.personligDeltakerINokus || forekomstType.deltakerrolle lik Deltakerrolle.annenDeltakerINokus)) {
                     underskudd = underskuddINokus
                 }
@@ -616,7 +616,7 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaende : HarKalkylesamling
     }
 
     val fremfoerbartRentefradragIInntektIInntektsaaret = kalkyle("fremfoerbartRentefradragIInntektIInntektsaaret") {
-        forAlleForekomsterAv(modell.rentebegrensning) {
+        forAlleForekomsterAv(modell.rentebegrensningFastland) {
             settFelt(forekomstType.rentefradragTilFremfoeringIInntektsaaret_fremfoerbartRentefradragIInntekt) {
                 (forekomstType.beregningsgrunnlagTilleggEllerFradragIInntekt_aaretsTilleggIInntekt +
                     forekomstType.rentefradragTilFremfoeringIInntektsaaret_fremfoertRentefradragFraTidligereAarInnenforAaretsTillatteRentefradrag -
@@ -627,7 +627,7 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaende : HarKalkylesamling
     }
 
     val aaretsAnvendelseAvFremfoertRentefradragFraTidligereAarKalkyle = kalkyle("aaretsAnvendelseAvFremfoertRentefradragFraTidligereAar") {
-        forAlleForekomsterAv(modell.rentebegrensning) {
+        forAlleForekomsterAv(modell.rentebegrensningFastland) {
             var resterendeFremfoertRentefradrag =
                 forekomstType.rentefradragTilFremfoeringIInntektsaaret_fremfoertRentefradragFraTidligereAarInnenforAaretsTillatteRentefradrag.tall()
             forekomsterAv(forekomstType.rentefradragTilFremfoeringTidligereAar) transformerListe { liste ->
@@ -646,7 +646,7 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaende : HarKalkylesamling
     }
 
     val fremfoerbartRentefradragIInntektTidligereAar = kalkyle("fremfoerbartRentefradragIInntektTidligereAar") {
-        forAlleForekomsterAv(modell.rentebegrensning.rentefradragTilFremfoeringTidligereAar) {
+        forAlleForekomsterAv(modell.rentebegrensningFastland.rentefradragTilFremfoeringTidligereAar) {
             if (forekomstType.inntektsaar lik (this@kalkyle.inntektsaar.gjeldendeInntektsaar - 10)) {
                 settFelt(forekomstType.fremfoerbartRentefradragIInntekt) {
                     BigDecimal.ZERO
@@ -660,7 +660,7 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaende : HarKalkylesamling
         }
     }
     val fremfoerbarRentekostnadKalkyle = kalkyle("fremfoerbarRentekostnad") {
-        forAlleForekomsterAv(modell.rentebegrensning) {
+        forAlleForekomsterAv(modell.rentebegrensningFastland) {
             val sumFremfoerbarRentefradragIInntekt =
                 forekomsterAv(forekomstType.rentefradragTilFremfoeringTidligereAar) summerVerdiFraHverForekomst {
                     forekomstType.fremfoerbartRentefradragIInntekt.tall()
@@ -672,7 +672,7 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaende : HarKalkylesamling
     }
 
     val samletMottattKonsernbidrag = kalkyle("samletMottattKonsernbidrag") {
-        forAlleForekomsterAv(modell.rentebegrensning) {
+        forAlleForekomsterAv(modell.rentebegrensningFastland) {
             settFelt(forekomstType.beregningsgrunnlagForRentefradragsramme_samletMottattKonsernbidrag) {
                 forekomsterAv(forekomstType.beregningsgrunnlagForRentefradragsramme_konsernbidragPerMotpart) summerVerdiFraHverForekomst {
                     forekomstType.mottattBeloep.tall()
@@ -684,7 +684,7 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaende : HarKalkylesamling
     val sumAndelAvMottattKonsernbidragSomErAvgittTilAnnetSelskap =
         kalkyle("sumAndelAvMottattKonsernbidragSomErAvgittTilAnnetSelskap") {
             if (inntektsaar.tekniskInntektsaar >= 2025) {
-                forAlleForekomsterAv(modell.rentebegrensning) {
+                forAlleForekomsterAv(modell.rentebegrensningFastland) {
                     settFelt(forekomstType.beregningsgrunnlagForRentefradragsramme_sumAndelAvMottattKonsernbidragSomErAvgittTilAnnetSelskap) {
                         forekomsterAv(forekomstType.beregningsgrunnlagForRentefradragsramme_konsernbidragPerMotpart.spesifikasjonAvAvgittAndelAvKonsernbidrag) summerVerdiFraHverForekomst {
                             forekomstType.andelAvMottattKonsernbidragSomErAvgittTilAnnetSelskap.tall()
@@ -704,7 +704,7 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaende : HarKalkylesamling
 
     val fradragForKonsernbidragSomSkalEkskluderes = kalkyle("fradragForKonsernbidragSomSkalEkskluderes") {
         if (inntektsaar.tekniskInntektsaar >= 2025) {
-            forAlleForekomsterAv(modell.rentebegrensning) {
+            forAlleForekomsterAv(modell.rentebegrensningFastland) {
                 settFelt(forekomstType.beregningsgrunnlagForRentefradragsramme_fradragForKonsernbidragSomSkalEkskluderes) {
                     forekomstType.beregningsgrunnlagForRentefradragsramme_samletMottattKonsernbidrag -
                         forekomstType.beregningsgrunnlagForRentefradragsramme_sumAndelAvMottattKonsernbidragSomErAvgittTilAnnetSelskap
@@ -721,10 +721,10 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaende : HarKalkylesamling
     }
     
     val egenkapitalandelIKonsernregnskapKalkyle = kalkyle("egenkapitalandelIKonsernregnskap") {
-        hvis(modell.unntakForRentebegrensning.konsernregnskapOgEgenkapitalandelIKonsern_positivEgenkapitalIKonsernregnskapGlobalt.erPositiv()) {
-            settUniktFelt(modell.unntakForRentebegrensning.konsernregnskapOgEgenkapitalandelIKonsern_egenkapitalandelIKonsernregnskap) {
-                if (modell.unntakForRentebegrensning.konsernregnskapOgEgenkapitalandelIKonsern_balansesumIKonsernregnskapGlobalt.erPositiv()) {
-                    modell.unntakForRentebegrensning.konsernregnskapOgEgenkapitalandelIKonsern_positivEgenkapitalIKonsernregnskapGlobalt / modell.unntakForRentebegrensning.konsernregnskapOgEgenkapitalandelIKonsern_balansesumIKonsernregnskapGlobalt * 100 medAntallDesimaler 2
+        hvis(modell.unntakForRentebegrensningFastland.konsernregnskapOgEgenkapitalandelIKonsern_positivEgenkapitalIKonsernregnskapGlobalt.erPositiv()) {
+            settUniktFelt(modell.unntakForRentebegrensningFastland.konsernregnskapOgEgenkapitalandelIKonsern_egenkapitalandelIKonsernregnskap) {
+                if (modell.unntakForRentebegrensningFastland.konsernregnskapOgEgenkapitalandelIKonsern_balansesumIKonsernregnskapGlobalt.erPositiv()) {
+                    modell.unntakForRentebegrensningFastland.konsernregnskapOgEgenkapitalandelIKonsern_positivEgenkapitalIKonsernregnskapGlobalt / modell.unntakForRentebegrensningFastland.konsernregnskapOgEgenkapitalandelIKonsern_balansesumIKonsernregnskapGlobalt * 100 medAntallDesimaler 2
                 } else {
                     BigDecimal(100)
                 }
@@ -732,46 +732,46 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaende : HarKalkylesamling
         }
 
         hvis(
-            modell.unntakForRentebegrensning.konsernregnskapOgEgenkapitalandelIKonsern_positivEgenkapitalIKonsernregnskapGlobalt lik 0 || modell.unntakForRentebegrensning.konsernregnskapOgEgenkapitalandelIKonsern_negativEgenkapitalIKonsernregnskapGlobalt stoerreEllerLik 0
+            modell.unntakForRentebegrensningFastland.konsernregnskapOgEgenkapitalandelIKonsern_positivEgenkapitalIKonsernregnskapGlobalt lik 0 || modell.unntakForRentebegrensningFastland.konsernregnskapOgEgenkapitalandelIKonsern_negativEgenkapitalIKonsernregnskapGlobalt stoerreEllerLik 0
         ) {
-            settUniktFelt(modell.unntakForRentebegrensning.konsernregnskapOgEgenkapitalandelIKonsern_egenkapitalandelIKonsernregnskap) {
+            settUniktFelt(modell.unntakForRentebegrensningFastland.konsernregnskapOgEgenkapitalandelIKonsern_egenkapitalandelIKonsernregnskap) {
                 BigDecimal.ZERO
             }
         }
     }
 
     val samletKorrigertEgenkapitalISelskapetEllerNorskDelAvKonsernetKalkyle = kalkyle("samletKorrigertEgenkapitalISelskapetEllerNorskDelAvKonsernet") {
-        settUniktFelt(modell.unntakForRentebegrensning.opplysningerOmSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_samletKorrigertEgenkapitalISelskapetEllerNorskDelAvKonsernet) {
-            (modell.unntakForRentebegrensning.opplysningerOmSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_egenkapitalVedUtgangenAvRegnskapsaaretFoerInntektsaaret +
-                modell.unntakForRentebegrensning.spesifikasjonAvOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipper_samletOekningAvEgenkapital -
-                modell.unntakForRentebegrensning.spesifikasjonAvOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipper_samletReduksjonAvEgenkapital +
-                modell.unntakForRentebegrensning.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_samletOekningAvEgenkapital -
-                modell.unntakForRentebegrensning.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_samletReduksjonAvEgenkapital).somHeltall()
+        settUniktFelt(modell.unntakForRentebegrensningFastland.opplysningerOmSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_samletKorrigertEgenkapitalISelskapetEllerNorskDelAvKonsernet) {
+            (modell.unntakForRentebegrensningFastland.opplysningerOmSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_egenkapitalVedUtgangenAvRegnskapsaaretFoerInntektsaaret +
+                modell.unntakForRentebegrensningFastland.spesifikasjonAvOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipper_samletOekningAvEgenkapital -
+                modell.unntakForRentebegrensningFastland.spesifikasjonAvOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipper_samletReduksjonAvEgenkapital +
+                modell.unntakForRentebegrensningFastland.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_samletOekningAvEgenkapital -
+                modell.unntakForRentebegrensningFastland.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_samletReduksjonAvEgenkapital).somHeltall()
         }
     }
 
     val samletKorrigertBalansesumISelskapetEllerNorskDelAvKonsernetKalkyle = kalkyle("samletKorrigertBalansesumISelskapetEllerNorskDelAvKonsernet") {
-        settUniktFelt(modell.unntakForRentebegrensning.opplysningerOmSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_samletKorrigertBalansesumISelskapetEllerNorskDelAvKonsernet) {
-            (modell.unntakForRentebegrensning.opplysningerOmSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_balansesumVedUtgangenAvRegnskapsaaretFoerInntektsaaret +
-                modell.unntakForRentebegrensning.spesifikasjonAvOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipper_samletOekningAvBalansesum -
-                modell.unntakForRentebegrensning.spesifikasjonAvOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipper_samletReduksjonAvBalansesum +
-                modell.unntakForRentebegrensning.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_samletOekningAvBalansesum -
-                modell.unntakForRentebegrensning.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_samletReduksjonAvBalansesum).somHeltall()
+        settUniktFelt(modell.unntakForRentebegrensningFastland.opplysningerOmSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_samletKorrigertBalansesumISelskapetEllerNorskDelAvKonsernet) {
+            (modell.unntakForRentebegrensningFastland.opplysningerOmSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_balansesumVedUtgangenAvRegnskapsaaretFoerInntektsaaret +
+                modell.unntakForRentebegrensningFastland.spesifikasjonAvOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipper_samletOekningAvBalansesum -
+                modell.unntakForRentebegrensningFastland.spesifikasjonAvOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipper_samletReduksjonAvBalansesum +
+                modell.unntakForRentebegrensningFastland.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_samletOekningAvBalansesum -
+                modell.unntakForRentebegrensningFastland.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_samletReduksjonAvBalansesum).somHeltall()
         }
     }
 
     val egenkapitalandelForSelskapetEllerNorskDelAvKonsernetKalkyle =
         kalkyle("egenkapitalandelForSelskapetEllerNorskDelAvKonsernet") {
             val samletKorrigertEgenkapital =
-                modell.unntakForRentebegrensning
+                modell.unntakForRentebegrensningFastland
                     .opplysningerOmSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_samletKorrigertEgenkapitalISelskapetEllerNorskDelAvKonsernet
 
             val samletKorrigertBalansesum =
-                modell.unntakForRentebegrensning
+                modell.unntakForRentebegrensningFastland
                     .opplysningerOmSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_samletKorrigertBalansesumISelskapetEllerNorskDelAvKonsernet
 
             val egenkapitalandel =
-                modell.unntakForRentebegrensning
+                modell.unntakForRentebegrensningFastland
                     .opplysningerOmSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_egenkapitalandelForSelskapetEllerNorskDelAvKonsernet
 
             if (inntektsaar.tekniskInntektsaar >= 2026) {
@@ -815,16 +815,16 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaende : HarKalkylesamling
         }
 
     val samletOekningAvEgenkapitalOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipper = kalkyle("samletOekningAvEgenkapitalOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipper") {
-        settUniktFelt(modell.unntakForRentebegrensning.spesifikasjonAvOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipper_samletOekningAvEgenkapital) {
-            (forekomsterAv(modell.unntakForRentebegrensning.spesifikasjonAvOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipper_spesifikasjonAvOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipperPerKonto) summerVerdiFraHverForekomst {
+        settUniktFelt(modell.unntakForRentebegrensningFastland.spesifikasjonAvOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipper_samletOekningAvEgenkapital) {
+            (forekomsterAv(modell.unntakForRentebegrensningFastland.spesifikasjonAvOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipper_spesifikasjonAvOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipperPerKonto) summerVerdiFraHverForekomst {
                 forekomstType.positivEffektPaaEgenkapital.tall()
             }).somHeltall()
         }
     }
 
     val samletReduksjonAvEgenkapitalOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipper = kalkyle("samletReduksjonAvEgenkapitalOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipper") {
-        settUniktFelt(modell.unntakForRentebegrensning.spesifikasjonAvOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipper_samletReduksjonAvEgenkapital) {
-            (forekomsterAv(modell.unntakForRentebegrensning.spesifikasjonAvOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipper_spesifikasjonAvOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipperPerKonto) summerVerdiFraHverForekomst {
+        settUniktFelt(modell.unntakForRentebegrensningFastland.spesifikasjonAvOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipper_samletReduksjonAvEgenkapital) {
+            (forekomsterAv(modell.unntakForRentebegrensningFastland.spesifikasjonAvOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipper_spesifikasjonAvOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipperPerKonto) summerVerdiFraHverForekomst {
                 forekomstType.negativEffektPaaEgenkapital.tall()
             }).somHeltall()
         }
@@ -832,16 +832,16 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaende : HarKalkylesamling
 
     val samletOekningAvBalansesumOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipper =
         kalkyle("samletOekningAvBalansesumOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipper") {
-            settUniktFelt(modell.unntakForRentebegrensning.spesifikasjonAvOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipper_samletOekningAvBalansesum) {
-                (forekomsterAv(modell.unntakForRentebegrensning.spesifikasjonAvOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipper_spesifikasjonAvOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipperPerKonto) summerVerdiFraHverForekomst {
+            settUniktFelt(modell.unntakForRentebegrensningFastland.spesifikasjonAvOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipper_samletOekningAvBalansesum) {
+                (forekomsterAv(modell.unntakForRentebegrensningFastland.spesifikasjonAvOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipper_spesifikasjonAvOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipperPerKonto) summerVerdiFraHverForekomst {
                     forekomstType.positivEffektPaaBalansesum.tall()
                 }).somHeltall()
             }
         }
 
     val samletReduksjonAvBalansesumOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipper = kalkyle("samletReduksjonAvBalansesumOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipper") {
-        settUniktFelt(modell.unntakForRentebegrensning.spesifikasjonAvOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipper_samletReduksjonAvBalansesum) {
-            (forekomsterAv(modell.unntakForRentebegrensning.spesifikasjonAvOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipper_spesifikasjonAvOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipperPerKonto) summerVerdiFraHverForekomst {
+        settUniktFelt(modell.unntakForRentebegrensningFastland.spesifikasjonAvOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipper_samletReduksjonAvBalansesum) {
+            (forekomsterAv(modell.unntakForRentebegrensningFastland.spesifikasjonAvOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipper_spesifikasjonAvOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipperPerKonto) summerVerdiFraHverForekomst {
                 forekomstType.negativEffektPaaBalansesum.tall()
             }).somHeltall()
         }
@@ -849,40 +849,40 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaende : HarKalkylesamling
 
     val samletOekningAvEgenkapitalJusteringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet =
         kalkyle("samletOekningAvEgenkapitalJusteringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet") {
-            settUniktFelt(modell.unntakForRentebegrensning.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_samletOekningAvEgenkapital) {
-                (modell.unntakForRentebegrensning.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_positivForretningsverdi +
-                    modell.unntakForRentebegrensning.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_merverdiFraKonsernregnskap +
-                    modell.unntakForRentebegrensning.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_utsattSkatteforpliktelseKnyttetTilMerverdi
+            settUniktFelt(modell.unntakForRentebegrensningFastland.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_samletOekningAvEgenkapital) {
+                (modell.unntakForRentebegrensningFastland.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_positivForretningsverdi +
+                    modell.unntakForRentebegrensningFastland.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_merverdiFraKonsernregnskap +
+                    modell.unntakForRentebegrensningFastland.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_utsattSkatteforpliktelseKnyttetTilMerverdi
                     ).somHeltall()
             }
         }
 
     val samletReduksjonAvEgenkapitalJusteringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet = kalkyle("samletReduksjonAvEgenkapitalJusteringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet") {
-        settUniktFelt(modell.unntakForRentebegrensning.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_samletReduksjonAvEgenkapital) {
-            (modell.unntakForRentebegrensning.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_negativForretningsverdi +
-                modell.unntakForRentebegrensning.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_mindreverdiFraKonsernregnskap +
-                modell.unntakForRentebegrensning.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_utsattSkattefordelKnyttetTilMindreverdi +
-                modell.unntakForRentebegrensning.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_aksjeOgAndel
+        settUniktFelt(modell.unntakForRentebegrensningFastland.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_samletReduksjonAvEgenkapital) {
+            (modell.unntakForRentebegrensningFastland.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_negativForretningsverdi +
+                modell.unntakForRentebegrensningFastland.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_mindreverdiFraKonsernregnskap +
+                modell.unntakForRentebegrensningFastland.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_utsattSkattefordelKnyttetTilMindreverdi +
+                modell.unntakForRentebegrensningFastland.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_aksjeOgAndel
                 ).somHeltall()
         }
     }
 
     val samletOekningAvBalansesumJusteringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet = kalkyle("samletOekningAvBalansesumJusteringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet") {
-        settUniktFelt(modell.unntakForRentebegrensning.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_samletOekningAvBalansesum) {
-            (modell.unntakForRentebegrensning.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_positivForretningsverdi +
-                modell.unntakForRentebegrensning.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_merverdiFraKonsernregnskap +
-                modell.unntakForRentebegrensning.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_gjeldVerdsattHoeyereIKonsernregnskap
+        settUniktFelt(modell.unntakForRentebegrensningFastland.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_samletOekningAvBalansesum) {
+            (modell.unntakForRentebegrensningFastland.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_positivForretningsverdi +
+                modell.unntakForRentebegrensningFastland.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_merverdiFraKonsernregnskap +
+                modell.unntakForRentebegrensningFastland.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_gjeldVerdsattHoeyereIKonsernregnskap
                 ).somHeltall()
         }
     }
 
     val samletReduksjonAvBalansesumJusteringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet = kalkyle("samletReduksjonAvBalansesumJusteringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet") {
-        settUniktFelt(modell.unntakForRentebegrensning.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_samletReduksjonAvBalansesum) {
-            (modell.unntakForRentebegrensning.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_negativForretningsverdi +
-                modell.unntakForRentebegrensning.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_mindreverdiFraKonsernregnskap +
-                modell.unntakForRentebegrensning.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_gjeldVerdsattLavereIKonsernregnskap +
-                modell.unntakForRentebegrensning.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_aksjeOgAndel +
-                modell.unntakForRentebegrensning.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_fordringMotSelskapMvSomErKonsolidertLinjeForLinjeIKonsernregnskapet
+        settUniktFelt(modell.unntakForRentebegrensningFastland.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_samletReduksjonAvBalansesum) {
+            (modell.unntakForRentebegrensningFastland.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_negativForretningsverdi +
+                modell.unntakForRentebegrensningFastland.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_mindreverdiFraKonsernregnskap +
+                modell.unntakForRentebegrensningFastland.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_gjeldVerdsattLavereIKonsernregnskap +
+                modell.unntakForRentebegrensningFastland.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_aksjeOgAndel +
+                modell.unntakForRentebegrensningFastland.justeringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_fordringMotSelskapMvSomErKonsolidertLinjeForLinjeIKonsernregnskapet
                 ).somHeltall()
         }
     }

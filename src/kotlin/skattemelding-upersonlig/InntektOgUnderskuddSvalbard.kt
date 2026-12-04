@@ -18,8 +18,8 @@ object InntektOgUnderskuddSvalbard : HarKalkylesamling {
                     modell.inntektOgUnderskuddSvalbard.underskuddTilFremfoering_aaretsAnvendelseAvFremfoertUnderskuddFraTidligereAar +
                     modell.inntektOgUnderskuddSvalbard.tilleggForIkkeFradragsberettigetEtterbetalingTilMedlemIEgetSamvirkeforetak -
                     modell.inntektOgUnderskuddSvalbard.inntektsfradrag_samletAvgittKonsernbidrag +
-                    modell.rentebegrensning.beregningsgrunnlagTilleggEllerFradragIInntekt_tilleggIInntektSomFoelgeAvRentebegrensning -
-                    modell.rentebegrensning.beregningsgrunnlagTilleggEllerFradragIInntekt_fradragIInntektSomFoelgeAvRentebegrensning
+                    tilleggIInntektSomFoelgeAvRentebegrensningFastland() -
+                    fradragIInntektSomFoelgeAvRentebegrensningFastland()
             } else {
                 modell.inntektOgUnderskuddSvalbard.naeringsinntekt -
                     modell.inntektOgUnderskuddSvalbard.inntektsfradrag_underskudd +

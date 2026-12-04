@@ -20,8 +20,8 @@ object InntektOgUnderskuddFra2025 {
                 modell.inntektOgUnderskudd.underskuddTilFremfoering_aaretsAnvendelseAvFremfoertUnderskuddFraTidligereAar +
                 modell.inntektOgUnderskudd.tilleggForIkkeFradragsberettigetEtterbetalingTilMedlemIEgetSamvirkeforetak -
                 modell.inntektOgUnderskudd.inntektsfradrag_samletAvgittKonsernbidrag +
-                modell.rentebegrensning.beregningsgrunnlagTilleggEllerFradragIInntekt_tilleggIInntektSomFoelgeAvRentebegrensning -
-                modell.rentebegrensning.beregningsgrunnlagTilleggEllerFradragIInntekt_fradragIInntektSomFoelgeAvRentebegrensning -
+                tilleggIInntektSomFoelgeAvRentebegrensningFastland() -
+                fradragIInntektSomFoelgeAvRentebegrensningFastland() -
                 modell.inntektOgUnderskudd.fremfoertUnderskuddFraVirksomhetPaaSokkelFraTidligereAarFoertMotAlminneligInntektFraVirksomhetPaaLand -
                 modell.inntektOgUnderskudd.fremfoertUnderskuddFraVirksomhetPaaLandFraTidligereAarFoertMotAlminneligInntektFraVirksomhetPaaLand +
                 modell.inntektOgUnderskudd.tilbakefoertUnderskuddForVirksomhetPaaLandOmfattetAvPetroleumsskatteloven_underskuddFraVirksomhetPaaLandSomKrevesTilbakefoertTilTidligereInntektsaar -
@@ -44,8 +44,8 @@ object InntektOgUnderskuddFra2025 {
         }
         hvis(RederiUtil.skalBeregneRederi(RederiUtil.beskatningsordning.verdi())) {
             val verdi = modell.inntektOgUnderskudd.inntektFoerFradragForEventueltAvgittKonsernbidrag +
-                modell.rentebegrensning.beregningsgrunnlagTilleggEllerFradragIInntekt_tilleggIInntektSomFoelgeAvRentebegrensning -
-                modell.rentebegrensning.beregningsgrunnlagTilleggEllerFradragIInntekt_fradragIInntektSomFoelgeAvRentebegrensning
+                tilleggIInntektSomFoelgeAvRentebegrensningFastland() -
+                fradragIInntektSomFoelgeAvRentebegrensningFastland()
 
             val beregnetFinansinntekt =
                 if (!tilbakefoertUnderskuddFraForhaandsfastsetting.harVerdi() || (inntektsaar.tekniskInntektsaar >= 2024 && verdi mindreEllerLik 0)) {

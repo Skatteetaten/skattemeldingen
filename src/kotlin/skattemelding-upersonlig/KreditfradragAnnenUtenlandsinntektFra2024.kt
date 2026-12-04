@@ -141,8 +141,8 @@ object KreditfradragAnnenUtenlandsinntektFra2024 : HarKalkylesamling {
                         modell.inntektOgUnderskudd.inntekt_samletMottattKonsernbidrag
                     }
                     inntektFoerFradragForAvgittKonsernbidrag() +
-                        modell.rentebegrensning.beregningsgrunnlagTilleggEllerFradragIInntekt_tilleggIInntektSomFoelgeAvRentebegrensning -
-                        modell.rentebegrensning.beregningsgrunnlagTilleggEllerFradragIInntekt_fradragIInntektSomFoelgeAvRentebegrensning +
+                        tilleggIInntektSomFoelgeAvRentebegrensningFastland() -
+                        fradragIInntektSomFoelgeAvRentebegrensningFastland() +
                         tilleggForKostnaderSomSkalFordelesEtterAnnenFordelingsNoekkel +
                         tilleggForKostnaderSomSkalFordelesEtterIndirekteMetode() -
                         samletMottattKonsernbidrag +

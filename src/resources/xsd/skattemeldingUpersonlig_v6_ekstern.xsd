@@ -224,8 +224,10 @@
   </xsd:complexType>
   <xsd:complexType name="BegrensningAvRentefradragIKonsernOgMellomNaerstaaende">
     <xsd:sequence>
-      <xsd:element minOccurs="0" name="rentebegrensning" type="Rentebegrensning" />
-      <xsd:element minOccurs="0" name="unntakForRentebegrensning" type="UnntakForRentebegrensning" />
+      <xsd:element minOccurs="0" name="rentebegrensningFastland" type="Rentebegrensning" />
+      <xsd:element minOccurs="0" name="unntakForRentebegrensningFastland" type="UnntakForRentebegrensning" />
+      <xsd:element minOccurs="0" name="rentebegrensningSvalbard" type="Rentebegrensning" />
+      <xsd:element minOccurs="0" name="unntakForRentebegrensningSvalbard" type="UnntakForRentebegrensning" />
     </xsd:sequence>
   </xsd:complexType>
   <xsd:complexType name="KontrollertTransaksjonDisposisjonOgMellomvaerende">

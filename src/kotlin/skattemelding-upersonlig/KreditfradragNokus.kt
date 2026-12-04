@@ -120,8 +120,8 @@ object KreditfradragNokus : HarKalkylesamling {
                         modell.inntektOgUnderskudd.inntekt_samletMottattKonsernbidrag
                     }
                     inntektFoerFradragForAvgittKonsernbidragNokus() +
-                        modell.rentebegrensning.beregningsgrunnlagTilleggEllerFradragIInntekt_tilleggIInntektSomFoelgeAvRentebegrensning -
-                        modell.rentebegrensning.beregningsgrunnlagTilleggEllerFradragIInntekt_fradragIInntektSomFoelgeAvRentebegrensning +
+                        tilleggIInntektSomFoelgeAvRentebegrensningFastland() -
+                        fradragIInntektSomFoelgeAvRentebegrensningFastland() +
                         tilleggForKostnaderSomSkalFordelesEtterAnnenFordelingsmetodeMetode +
                         tilleggForKostnaderSomSkalFordelesEtterIndirekteMetodeNokus() -
                         samletMottattKonsernbidrag +

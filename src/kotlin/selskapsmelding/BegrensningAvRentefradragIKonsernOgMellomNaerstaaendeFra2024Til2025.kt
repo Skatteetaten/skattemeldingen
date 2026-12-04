@@ -144,13 +144,13 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaendeFra2024Til2025  : Ha
                     || modell.unntakForRentebegrensning.konsernregnskapOgEgenkapitalandelIKonsern_negativEgenkapitalIKonsernregnskapGlobalt.harVerdi()
                 )
             val harBalansesumIKonsernregnskapGlobalt =
-                no.skatteetaten.fastsetting.formueinntekt.skattemelding.selskapsmelding.sdf.modell.unntakForRentebegrensning.konsernregnskapOgEgenkapitalandelIKonsern_balansesumIKonsernregnskapGlobalt.harVerdi()
+                modellV4.unntakForRentebegrensning.konsernregnskapOgEgenkapitalandelIKonsern_balansesumIKonsernregnskapGlobalt.harVerdi()
             val erHelnorskKonsern = modell.unntakForRentebegrensning.anvendtUnntaksregel_erHelnorskKonsern.erSann()
             val harSelskapetErInkludertIAnnenInnrapportering = modell.unntakForRentebegrensning.anvendtUnntaksregel_selskapetErInkludertIAnnenInnrapportering.erSann()
             val harIdentifikator = modell.unntakForRentebegrensning.anvendtUnntaksregel_annetSelskapSomRapportererPaaVegneAvKonsern_identifikator.harVerdi()
             val harBalansesumVedUtgangenAvRegnskapsaaretFoerInntektsaaret = modell.unntakForRentebegrensning.opplysningerOmSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_balansesumVedUtgangenAvRegnskapsaaretFoerInntektsaaret.harVerdi()
             val egenkapitalandelForSelskapetEllerNorskDelAvKonsernetSoerst =
-                (modell.unntakForRentebegrensning.opplysningerOmSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_egenkapitalandelForSelskapetEllerNorskDelAvKonsernet + 2) stoerreEllerLik no.skatteetaten.fastsetting.formueinntekt.skattemelding.selskapsmelding.sdf.modell.unntakForRentebegrensning.konsernregnskapOgEgenkapitalandelIKonsern_egenkapitalandelIKonsernregnskap
+                (modell.unntakForRentebegrensning.opplysningerOmSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet_egenkapitalandelForSelskapetEllerNorskDelAvKonsernet + 2) stoerreEllerLik modellV4.unntakForRentebegrensning.konsernregnskapOgEgenkapitalandelIKonsern_egenkapitalandelIKonsernregnskap
             val harAnnetSelskapINorskDelAvEllerInnenlandskKonsernSelskapetsOrganisasjonsnummer = finnForekomsterMed(modell.unntakForRentebegrensning.anvendtUnntaksregel_annetSelskapINorskDelAvEllerInnenlandskKonsern) {
                 forekomstType.selskapetsOrganisasjonsnummer.harVerdi()
             }.isNotEmpty()
@@ -214,25 +214,25 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaendeFra2024Til2025  : Ha
 
     override fun kalkylesamling(): Kalkylesamling {
         return Kalkylesamling(
-            BegrensningAvRentefradragIKonsernOgMellomNaerstaaende.samletRentekostnadOgGarantiprovisjonKalkyle,
-            BegrensningAvRentefradragIKonsernOgMellomNaerstaaende.andelAvRentekostnadSelskapMvISammeKonsernKalkyle,
-            BegrensningAvRentefradragIKonsernOgMellomNaerstaaende.andelAvRentekostnadAnnenNaerstaaendePartKalkyle,
-            BegrensningAvRentefradragIKonsernOgMellomNaerstaaende.nettoRentekostnadKalkyle,
-            BegrensningAvRentefradragIKonsernOgMellomNaerstaaende.totalRentekostnadBetaltTilSelskapMvISammeKonsernKalkyle,
-            BegrensningAvRentefradragIKonsernOgMellomNaerstaaende.totalRenteinntektMottattFraSelskapMvISammeKonsernKalkyle,
-            BegrensningAvRentefradragIKonsernOgMellomNaerstaaende.totalRentekostnadBetaltTilAnnenNaerstaaendePartKalkyle,
-            BegrensningAvRentefradragIKonsernOgMellomNaerstaaende.totalRenteinntektMottattFraAnnenNaerstaaendePartKalkyle,
-            BegrensningAvRentefradragIKonsernOgMellomNaerstaaende.totalNettoRentekostnadTilSelskapISammeKonsernKalkyle,
-            BegrensningAvRentefradragIKonsernOgMellomNaerstaaende.nettoRentekostnadTilAnnenNaerstaaendePartUtenforKonsernKalkyle,
-            BegrensningAvRentefradragIKonsernOgMellomNaerstaaende.totalNettoRentekostnadTilNaerstaaendeMvKalkyle,
-            BegrensningAvRentefradragIKonsernOgMellomNaerstaaende.samletMottattKonsernbidrag,
-            BegrensningAvRentefradragIKonsernOgMellomNaerstaaende.sumAndelAvMottattKonsernbidragSomErAvgittTilAnnetSelskap,
-            BegrensningAvRentefradragIKonsernOgMellomNaerstaaende.fradragForKonsernbidragSomSkalEkskluderes,
-            BegrensningAvRentefradragIKonsernOgMellomNaerstaaende.grunnlagForRentefradragsrammeKalkyle,
-            BegrensningAvRentefradragIKonsernOgMellomNaerstaaende.nettoRentekostnadBeregningsgrunnlagTilleggEllerFradragIInntektKalkyle,
-            BegrensningAvRentefradragIKonsernOgMellomNaerstaaende.rentefradragsrammeKalkyle,
-            BegrensningAvRentefradragIKonsernOgMellomNaerstaaende.differanseMellomNettoRentekostnadOgRentefradragsrammenKalkyle,
-            BegrensningAvRentefradragIKonsernOgMellomNaerstaaende.tilleggIInntektSomFoelgeAvAtNettoRentekostnadOverstigerRentefradragsrammenKalkyle,
+            BegrensningAvRentefradragIKonsernOgMellomNaerstaaendeFelles2024Til2025.samletRentekostnadOgGarantiprovisjonKalkyle,
+            BegrensningAvRentefradragIKonsernOgMellomNaerstaaendeFelles2024Til2025.andelAvRentekostnadSelskapMvISammeKonsernKalkyle,
+            BegrensningAvRentefradragIKonsernOgMellomNaerstaaendeFelles2024Til2025.andelAvRentekostnadAnnenNaerstaaendePartKalkyle,
+            BegrensningAvRentefradragIKonsernOgMellomNaerstaaendeFelles2024Til2025.nettoRentekostnadKalkyle,
+            BegrensningAvRentefradragIKonsernOgMellomNaerstaaendeFelles2024Til2025.totalRentekostnadBetaltTilSelskapMvISammeKonsernKalkyle,
+            BegrensningAvRentefradragIKonsernOgMellomNaerstaaendeFelles2024Til2025.totalRenteinntektMottattFraSelskapMvISammeKonsernKalkyle,
+            BegrensningAvRentefradragIKonsernOgMellomNaerstaaendeFelles2024Til2025.totalRentekostnadBetaltTilAnnenNaerstaaendePartKalkyle,
+            BegrensningAvRentefradragIKonsernOgMellomNaerstaaendeFelles2024Til2025.totalRenteinntektMottattFraAnnenNaerstaaendePartKalkyle,
+            BegrensningAvRentefradragIKonsernOgMellomNaerstaaendeFelles2024Til2025.totalNettoRentekostnadTilSelskapISammeKonsernKalkyle,
+            BegrensningAvRentefradragIKonsernOgMellomNaerstaaendeFelles2024Til2025.nettoRentekostnadTilAnnenNaerstaaendePartUtenforKonsernKalkyle,
+            BegrensningAvRentefradragIKonsernOgMellomNaerstaaendeFelles2024Til2025.totalNettoRentekostnadTilNaerstaaendeMvKalkyle,
+            BegrensningAvRentefradragIKonsernOgMellomNaerstaaendeFelles2024Til2025.samletMottattKonsernbidrag,
+            BegrensningAvRentefradragIKonsernOgMellomNaerstaaendeFelles2024Til2025.sumAndelAvMottattKonsernbidragSomErAvgittTilAnnetSelskap,
+            BegrensningAvRentefradragIKonsernOgMellomNaerstaaendeFelles2024Til2025.fradragForKonsernbidragSomSkalEkskluderes,
+            BegrensningAvRentefradragIKonsernOgMellomNaerstaaendeFelles2024Til2025.grunnlagForRentefradragsrammeKalkyle,
+            BegrensningAvRentefradragIKonsernOgMellomNaerstaaendeFelles2024Til2025.nettoRentekostnadBeregningsgrunnlagTilleggEllerFradragIInntektKalkyle,
+            BegrensningAvRentefradragIKonsernOgMellomNaerstaaendeFelles2024Til2025.rentefradragsrammeKalkyle,
+            BegrensningAvRentefradragIKonsernOgMellomNaerstaaendeFelles2024Til2025.differanseMellomNettoRentekostnadOgRentefradragsrammenKalkyle,
+            BegrensningAvRentefradragIKonsernOgMellomNaerstaaendeFelles2024Til2025.tilleggIInntektSomFoelgeAvAtNettoRentekostnadOverstigerRentefradragsrammenKalkyle,
             egenkapitalandelIKonsernregnskapKalkyle,
             samletOekningAvEgenkapitalOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipper,
             samletReduksjonAvEgenkapitalOmarbeidelseTilKonsernregnskapetsRegnskapsprinsipper,
@@ -244,19 +244,19 @@ object BegrensningAvRentefradragIKonsernOgMellomNaerstaaendeFra2024Til2025  : Ha
             samletOekningAvBalansesumJusteringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet,
             samletReduksjonAvBalansesumJusteringAvSelskapsregnskapetEllerKonsolidertBalanseForNorskDelAvKonsernet,
             samletKorrigertBalansesumISelskapetEllerNorskDelAvKonsernetKalkyle,
-            BegrensningAvRentefradragIKonsernOgMellomNaerstaaende.egenkapitalandelForSelskapetEllerNorskDelAvKonsernetKalkyle,
+            BegrensningAvRentefradragIKonsernOgMellomNaerstaaendeFelles2024Til2025.egenkapitalandelForSelskapetEllerNorskDelAvKonsernetKalkyle,
             tilbakefoertTilleggIInntektForSelskapIKonsernMvKalkyle,
-            BegrensningAvRentefradragIKonsernOgMellomNaerstaaende.korrigertRentestoerrelse,
-            BegrensningAvRentefradragIKonsernOgMellomNaerstaaende.tilleggIInntektForSelskapIKonsernMvSomFaarAvskaaretFradragForRenterTilAndreNaerstaaendeKalkyle,
-            BegrensningAvRentefradragIKonsernOgMellomNaerstaaende.aaretsTilleggIInntektKalkyle,
-            BegrensningAvRentefradragIKonsernOgMellomNaerstaaende.aaretsFradragIInntektKalkyle,
-            BegrensningAvRentefradragIKonsernOgMellomNaerstaaende.tilleggEllerFradragIInntektSomFoelgeAvRentebegrensningKalkyle,
-            BegrensningAvRentefradragIKonsernOgMellomNaerstaaende.fremfoertRentefradragFraTidligereAarInnenforAaretsTillatteRentefradragKalkyle,
-            BegrensningAvRentefradragIKonsernOgMellomNaerstaaende.justeringForSdfEllerNokusKalkyle,
-            BegrensningAvRentefradragIKonsernOgMellomNaerstaaende.fremfoerbartRentefradragIInntektIInntektsaaret,
-            BegrensningAvRentefradragIKonsernOgMellomNaerstaaende.aaretsAnvendelseAvFremfoertRentefradragFraTidligereAarKalkyle,
-            BegrensningAvRentefradragIKonsernOgMellomNaerstaaende.fremfoerbartRentefradragIInntektTidligereAar,
-            BegrensningAvRentefradragIKonsernOgMellomNaerstaaende.fremfoerbarRentekostnadKalkyle,
+            BegrensningAvRentefradragIKonsernOgMellomNaerstaaendeFelles2024Til2025.korrigertRentestoerrelse,
+            BegrensningAvRentefradragIKonsernOgMellomNaerstaaendeFelles2024Til2025.tilleggIInntektForSelskapIKonsernMvSomFaarAvskaaretFradragForRenterTilAndreNaerstaaendeKalkyle,
+            BegrensningAvRentefradragIKonsernOgMellomNaerstaaendeFelles2024Til2025.aaretsTilleggIInntektKalkyle,
+            BegrensningAvRentefradragIKonsernOgMellomNaerstaaendeFelles2024Til2025.aaretsFradragIInntektKalkyle,
+            BegrensningAvRentefradragIKonsernOgMellomNaerstaaendeFelles2024Til2025.tilleggEllerFradragIInntektSomFoelgeAvRentebegrensningKalkyle,
+            BegrensningAvRentefradragIKonsernOgMellomNaerstaaendeFelles2024Til2025.fremfoertRentefradragFraTidligereAarInnenforAaretsTillatteRentefradragKalkyle,
+            BegrensningAvRentefradragIKonsernOgMellomNaerstaaendeFelles2024Til2025.justeringForSdfEllerNokusKalkyle,
+            BegrensningAvRentefradragIKonsernOgMellomNaerstaaendeFelles2024Til2025.fremfoerbartRentefradragIInntektIInntektsaaret,
+            BegrensningAvRentefradragIKonsernOgMellomNaerstaaendeFelles2024Til2025.aaretsAnvendelseAvFremfoertRentefradragFraTidligereAarKalkyle,
+            BegrensningAvRentefradragIKonsernOgMellomNaerstaaendeFelles2024Til2025.fremfoerbartRentefradragIInntektTidligereAar,
+            BegrensningAvRentefradragIKonsernOgMellomNaerstaaendeFelles2024Til2025.fremfoerbarRentekostnadKalkyle,
         )
     }
 }
