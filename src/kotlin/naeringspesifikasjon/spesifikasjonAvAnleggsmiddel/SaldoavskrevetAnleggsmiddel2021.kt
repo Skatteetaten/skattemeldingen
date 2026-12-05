@@ -104,16 +104,17 @@ internal object SaldoavskrevetAnleggsmiddel2021 : HarKalkylesamling {
         }
     }
 
-    internal val saldogruppeACC2J = listOf(
+    internal val saldogruppeACC2DJ = listOf(
         saldogruppe.kode_a,
         saldogruppe.kode_c,
         saldogruppe2023.kode_c2,
+        saldogruppe.kode_d,
         saldogruppe.kode_j,
     )
 
     internal val aaretsInntektsfoeringAvNegativSaldoKalkyle = kalkyle {
         forekomsterAv(modell2021.spesifikasjonAvAnleggsmiddel_saldoavskrevetAnleggsmiddel) forHverForekomst {
-            hvis(forekomstType.saldogruppe likEnAv saldogruppeACC2J) {
+            hvis(forekomstType.saldogruppe likEnAv saldogruppeACC2DJ) {
                 hvis(forekomstType.grunnlagForAvskrivningOgInntektsfoering mindreEnn -14999) {
                     val aaretsInntektsfoeringAvNegativSaldo =
                         forekomstType.grunnlagForAvskrivningOgInntektsfoering *
@@ -173,23 +174,7 @@ internal object SaldoavskrevetAnleggsmiddel2021 : HarKalkylesamling {
             }
 
 
-            hvis(forekomstType.saldogruppe likEnAv saldogruppeACC2J) {
-                hvis(forekomstType.grunnlagForAvskrivningOgInntektsfoering stoerreEllerLik 0) {
-                    settFelt(forekomstType.utgaaendeVerdi) {
-                        forekomstType.grunnlagForAvskrivningOgInntektsfoering -
-                            forekomstType.aaretsAvskrivning
-                    }
-                }
-
-                hvis(forekomstType.grunnlagForAvskrivningOgInntektsfoering mindreEnn 0) {
-                    settFelt(forekomstType.utgaaendeVerdi) {
-                        forekomstType.grunnlagForAvskrivningOgInntektsfoering +
-                            forekomstType.aaretsInntektsfoeringAvNegativSaldo
-                    }
-                }
-            }
-
-            hvis(forekomstType.saldogruppe lik saldogruppe.kode_d) {
+            hvis(forekomstType.saldogruppe likEnAv saldogruppeACC2DJ) {
                 hvis(forekomstType.grunnlagForAvskrivningOgInntektsfoering stoerreEllerLik 0) {
                     settFelt(forekomstType.utgaaendeVerdi) {
                         forekomstType.grunnlagForAvskrivningOgInntektsfoering -
