@@ -2039,6 +2039,7 @@ responsen er json med disse feltene. Spørsmålstegn indikerer at feltet ikke er
 
 - beregnetSkatt: Long,
 - forskuddstrekk: Long?,
+- fordeltForskuddstrekkFraBarn: Long?,
 - manueltKorrigertForskuddstrekk: Long?,
 - manueltRegistrertForskuddstrekk: Long?,
 - nektetGodskrevet: Long?,
