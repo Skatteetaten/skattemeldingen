@@ -1,5 +1,6 @@
 # Asynkront API V2
-
+> [!WARNING]
+> **Flyttet:** Dette dokumentet er flyttet til [API-dokumentasjonen til Skatteetaten](https://skatteetaten.github.io/api-dokumentasjon/anvendelsesomraader/skattemelding/skattemelding-innsending?tab=Asynkron+innsending) og vedlikeholdes ikke lenger på dette området.
 ## Hvem skal bruke asynkront API
 Det asynkrone API-et er laget for beregninger som tar for lang tid til at en kan bruke de synkrone endepunktene som er beskrevet under api-v2. 
 Alle som har en næringsspesifikasjon som er større enn 10MB skal bruke API'ene beskrevet her.

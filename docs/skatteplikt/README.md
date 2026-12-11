@@ -1,4 +1,6 @@
 ## Perioder API
+> [!WARNING]
+> **Flyttet:** Dette dokumentet er flyttet til [API-dokumentasjonen til Skatteetaten](https://skatteetaten.github.io/api-dokumentasjon/api/innrapportering-skattemelding-perioder) og vedlikeholdes ikke lenger på dette området.
 
 API-ene er rettet mot brukere av SBS som bistår skattepliktige med begrenset skatteplikt, med leveringen av skattemeldingen.
 

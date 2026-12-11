@@ -5,6 +5,9 @@ title: "API"
 description: "Api-beskrivelser"
 ---
 
+> [!WARNING]
+> **Flyttet:** Dette dokumentet er flyttet til [API-dokumentasjonen til Skatteetaten](https://skatteetaten.github.io/api-dokumentasjon/anvendelsesomraader/skattemelding/skattemelding-introduksjon) og vedlikeholdes ikke lenger på dette området.
+
 Det tilbys to sett med API-er:
 
 - Skatteetatens-API: har tjenester for henting- og validering av skattemeldinger, eiendomskalkulator, hent vedlegg og
@@ -580,7 +583,7 @@ Eiendom-API tilbyr endepunkter for å søke opp eiendommer, hente eiendommenes f
 
 ### Testdata
 
-Oversikt over hvilke eiendommer dere kan søke opp ligger i [dette regnearket](Syntetiske_eiendommer_v5.csv)
+Oversikt over hvilke eiendommer dere kan søke opp ligger i [dette regnearket](../test/testdata/Syntetiske_eiendommer_v5.csv)
 
 ### Søk v1 <a name="eiendomSoekV1"></a> [[back up]](#user-content-table-of-requests)
 Viktig, versjon 1 av API-et vil bli avviklet. Det er ikke satt noen dato for "End of life", men vi anbefaler å ta i bruk v2 så snart som mulig.

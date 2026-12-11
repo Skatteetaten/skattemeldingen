@@ -1,4 +1,6 @@
 # Eiendom
+> [!WARNING]
+> **Flyttet:** Dette dokumentet er flyttet til [API-dokumentasjonen til Skatteetaten](https://skatteetaten.github.io/api-dokumentasjon/anvendelsesomraader/skattemelding/skattemelding-utfylling?tab=Eiendomstjenester) og vedlikeholdes ikke lenger på dette området.
 
 Denne guiden er ment som en kom i gang med eiendom, og hvordan migrere datamodellen fra inntektsår 2023 til 2024. Tidligere dokumentasjon [er flyttet hit](./inntektsaar_2021_til_2023/README.md)
 

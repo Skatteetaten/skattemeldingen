@@ -1,4 +1,6 @@
 # Revisors signering
+> [!WARNING]
+> **Flyttet:** Dette dokumentet er flyttet til [API-dokumentasjonen til Skatteetaten](https://skatteetaten.github.io/api-dokumentasjon/anvendelsesomraader/skattemelding/skattemelding-innsending?tab=Altinn3-app) og vedlikeholdes ikke lenger på dette området.
 
 Hvis dere har et tema/forekomst i skattemeldingen eller i næringsspesifikasjonen som skal signeres av revisor, så beskrives det her hvordan det skal gjennomføres
 

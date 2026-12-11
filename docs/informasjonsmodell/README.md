@@ -5,6 +5,9 @@ description: "Informasjonsmodeller og kodeverk"
 ---
 
 # Generelt
+>[!WARNING]
+>**Flyttet:** Innholdet i dette dokumentet er flyttet til [API-dokumentasjonen til Skatteetaten](https://skatteetaten.github.io/api-dokumentasjon/api/innrapportering-skattemelding-innsending#oversikt-over-inntektsår-og-xsd-versjoner), og vedlikeholdes ikke lenger på dette området.
+
 
 Skattemeldingen og næringsopplysninger skal leveres som XML-filer. Innhold og format på XML-filene er spesifisert
 gjennom XML Schema Definition, XSD.
@@ -18,6 +21,7 @@ Følgende informasjonsmodeller skal brukes for fastsetting:
 
 I tillegg kan det bli aktuelt å legge ved en metadatafil med teknisk innhold.
 
+Se for øvrig [API-dokumentasjoen til Skatteetaten](https://skatteetaten.github.io/api-dokumentasjon/anvendelsesomraader/skattemelding/skattemelding-introduksjon) for mer informasjon om hvordan skattemeldingen og næringsspesifikasjonen skal sendes inn.
 
 ![Skattemeldingsvarianter.PNG](Skattemeldingsvarianter.PNG)
 

@@ -5,6 +5,8 @@ description: ""
 ---
 
 # Hvordan komme igang
+> [!WARNING]
+> **Flyttet:** Dette dokumentet er flyttet til [API-dokumentasjonen til Skatteetaten](https://skatteetaten.github.io/api-dokumentasjon/anvendelsesomraader/skattemelding/skattemelding-introduksjon?tab=Hvordan+teste) og vedlikeholdes ikke lenger på dette området. Demoapplikasjoner under mappen `testinnsending` og brukerveiledningen under mappen `testdata` er fortsatt tilgjengelige her.
 
 Formålet med testen er å verifisere uthenting av skattemelding, bruk av valideringstjenesten hos Skatteetaten, sende inn og få tilbakmelding.
 

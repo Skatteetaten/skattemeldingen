@@ -1,4 +1,6 @@
 # Eiendom
+> [!WARNING]
+> **Flyttet:** Dette dokumentet er flyttet til [API-dokumentasjonen til Skatteetaten](https://skatteetaten.github.io/api-dokumentasjon/anvendelsesomraader/skattemelding/skattemelding-utfylling?tab=Eiendomstjenester) og vedlikeholdes ikke lenger på dette området.
 
 Denne guiden er ment som en "kom i gang på eiendom". 
 Den beskriver en tiltenkt flyt, forholdet mellom tema/forekomst fast eiendom og formuesgrunnlaget for eiendommen.

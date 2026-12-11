@@ -1,4 +1,7 @@
 # Vedlegg til Skattemelding
+> [!WARNING]
+> **Flyttet:** Innholdet i dette dokumentet er flyttet til [Innsending av skattemelding](https://skatteetaten.github.io/api-dokumentasjon/api/innrapportering-skattemelding-innsending?tab=Om+tjenesten#2--laste-opp-vedlegg-til-skattemeldingen) og [informasjonsmodell for vedlegg](https://skatteetaten.github.io/api-dokumentasjon/anvendelsesomraader/skattemelding/skattemelding-innsending?tab=Informasjonsmodeller#vedlegg), og vedlikeholdes ikke lenger på dette området.
+
 ## Innledning
 Denne veiledningen beskriver hvordan en kan legge ved vedlegg til skattemeldingen og/eller næringsspesifikasjonen. 
 API-beskrivelsen for laste opp vedlegg er beskrevet i detalj under api-v2/README.

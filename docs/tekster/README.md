@@ -1,28 +1,5 @@
 # Tekstfiler
 
-Oppdateres hver natt
+Lede- og hjelpetekstene er tilgjengelige på bokmål, nynorsk, engelsk og samisk i maskinlesbart JSON-format per inntektsår. Tekstene som Skatteetaten har definert for skattemeldingen er knyttet til presentasjonen av opplysningene, og er ikke en del av XSD-filene. Tekstene er mappet mot XPath-uttrykk som angir hvor i XML-strukturen den enkelte teksten hører til.
 
-## 2023
-
-* [Lede- og hjelpetekster for skattemelding](2023/tekster_skattemelding.json)
-* [Lede- og hjelpetekster for næringsspesifikasjon](2023/tekster_naering.json)
-* [Lede- og hjelpetekster for skattemelding upersonlig](2023/tekster_upersonlig.json)
-* [Lede- og hjelpetekster for SDF](2023/tekster_sdf.json)
-
-## 2022
-
-* [Lede- og hjelpetekster for skattemelding](2022/tekster_skattemelding.json)
-* [Lede- og hjelpetekster for næringsspesifikasjon](2022/tekster_naering.json)
-* [Lede- og hjelpetekster for skattemelding upersonlig](2022/tekster_upersonlig.json)
-* [Lede- og hjelpetekster for SDF](2022/tekster_sdf.json)
-
-## 2021
-
-* [Lede- og hjelpetekster for skattemelding](2021/tekster_skattemelding.json)
-* [Lede- og hjelpetekster for næringsspesifikasjon](2021/tekster_naering.json)
-* [Lede- og hjelpetekster for skattemelding upersonlig](2021/tekster_upersonlig.json)
-
-## 2020
-
-* [Lede- og hjelpetekster for skattemelding](2020/tekster_skattemelding.json)
-* [Lede- og hjelpetekster for næringsspesifikasjon](2020/tekster_naering.json)
+Tekstfiler oppdateres hver natt.
