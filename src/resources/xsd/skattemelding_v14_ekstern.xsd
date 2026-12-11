@@ -144,6 +144,7 @@
       <xsd:element maxOccurs="unbounded" minOccurs="0" name="fradragForInvesteringIOppstartsselskap" skatt:begrepsreferanse="https://data.skatteetaten.no/web/datakatalog/begrep/8c0c8910-0fae-11eb-8086-0050568351d2" type="FradragForInvesteringIOppstartsselskap" />
       <xsd:element maxOccurs="unbounded" minOccurs="0" name="forvaltningskostnad" type="Forvaltningskostnad" />
       <xsd:element maxOccurs="unbounded" minOccurs="0" name="virtuellEiendel" skatt:begrepsreferanse="https://data.skatteetaten.no/web/datakatalog/begrep/be8d9cd0-0fae-11eb-8086-0050568351d2" type="VirtuellEiendel" />
+      <xsd:element maxOccurs="unbounded" minOccurs="0" name="pengesaldoHosKryptoboers" type="PengesaldoHosKryptoboers" />
       <xsd:element maxOccurs="unbounded" minOccurs="0" name="tapVedSvindel" type="TapVedSvindel" />
       <xsd:element maxOccurs="unbounded" minOccurs="0" name="samleregistreringAvVirtuelleEiendeler" type="SamleregistreringAvVirtuelleEiendeler" />
     </xsd:sequence>
@@ -1033,6 +1034,17 @@
           <xsd:element minOccurs="0" name="inntektVedUtvinning" type="BeloepIValutaMedSkattemessigeEgenskaper" />
           <xsd:element minOccurs="0" name="kostnadVedUtvinning" type="FradragSomBeloepIValutaMedLoennsomhetsvurderingMv" />
           <xsd:element minOccurs="0" name="forvaltningskostnadForVirtuellEiendel" type="FradragSomBeloepIValutaMedLoennsomhetsvurderingMv" />
+        </xsd:sequence>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:complexType name="PengesaldoHosKryptoboers">
+    <xsd:complexContent>
+      <xsd:extension base="EntitetMedSkattemessigeEgenskaper">
+        <xsd:sequence>
+          <xsd:element name="id" type="Tekst" />
+          <xsd:element name="boersnavn" type="TekstMedInnkapsling" />
+          <xsd:element name="saldo" type="BeloepIValutaMedSkattemessigeEgenskaper" />
         </xsd:sequence>
       </xsd:extension>
     </xsd:complexContent>
